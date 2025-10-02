@@ -1,0 +1,320 @@
+{
+  "gameMetadata": {
+    "title": "Campus Treasure Hunt",
+    "description": "Explore your campus and discover hidden treasures!",
+    "version": "1.0.0",
+    "lastUpdated": "2024-01-01",
+    "estimatedDuration": 120,
+    "difficulty": "medium",
+    "minParticipants": 1,
+    "maxParticipants": 10,
+    "ageRating": "13+",
+    "languages": ["en"],
+    "categories": ["exploration", "education", "teamwork"]
+  },
+  "character": {
+    "name": "Koj",
+    "description": "Your friendly campus guide and treasure hunting companion",
+    "personality": "enthusiastic, helpful, knowledgeable",
+    "welcomeMessage": "Welcome to the adventure! I'm Koj, and I'll be your guide on this exciting treasure hunt around campus.",
+    "encouragementMessages": [
+      "Great job! You're doing amazing!",
+      "Keep exploring - there's so much more to discover!",
+      "You're getting closer to the treasure!",
+      "Excellent teamwork! Keep it up!",
+      "What an adventure this is turning out to be!"
+    ],
+    "hintMessages": [
+      "Look around carefully - sometimes treasures are hidden in plain sight!",
+      "Don't forget to work together with your team!",
+      "Take your time and enjoy exploring your campus!",
+      "Remember to take photos to capture your memories!"
+    ]
+  },
+  "locations": [
+    {
+      "id": "library",
+      "name": "University Library",
+      "description": "The heart of academic knowledge on campus",
+      "coordinates": {
+        "latitude": 0.0,
+        "longitude": 0.0
+      },
+      "address": "123 Library Lane",
+      "buildingCode": "LIB",
+      "floor": "Ground Floor",
+      "accessibility": {
+        "wheelchairAccessible": true,
+        "elevatorAccess": true,
+        "restrooms": true,
+        "parking": true
+      },
+      "operatingHours": {
+        "monday": "8:00 AM - 10:00 PM",
+        "tuesday": "8:00 AM - 10:00 PM",
+        "wednesday": "8:00 AM - 10:00 PM",
+        "thursday": "8:00 AM - 10:00 PM",
+        "friday": "8:00 AM - 8:00 PM",
+        "saturday": "10:00 AM - 6:00 PM",
+        "sunday": "12:00 PM - 8:00 PM"
+      },
+      "tasks": [
+        {
+          "id": "library_task_1",
+          "type": "question",
+          "title": "Library Knowledge Challenge",
+          "description": "Test your knowledge about the library's resources",
+          "question": "How many floors does the library have?",
+          "answer": "4",
+          "hints": [
+            "Look for the directory near the entrance",
+            "Count the elevator buttons",
+            "Ask a librarian if you're stuck!"
+          ],
+          "points": 10,
+          "timeLimit": 300
+        }
+      ],
+      "facts": [
+        "The library was built in 1965 and renovated in 2018",
+        "It houses over 500,000 books and digital resources",
+        "The library is open 24/7 during exam periods"
+      ],
+      "photos": [
+        "/assets/locations/library/exterior.jpg",
+        "/assets/locations/library/reading_room.jpg",
+        "/assets/locations/library/entrance.jpg"
+      ]
+    },
+    {
+      "id": "student_center",
+      "name": "Student Center",
+      "description": "The hub of student life and activities",
+      "coordinates": {
+        "latitude": 0.0,
+        "longitude": 0.0
+      },
+      "address": "456 Campus Drive",
+      "buildingCode": "SC",
+      "floor": "Multiple Floors",
+      "accessibility": {
+        "wheelchairAccessible": true,
+        "elevatorAccess": true,
+        "restrooms": true,
+        "parking": true
+      },
+      "operatingHours": {
+        "monday": "7:00 AM - 11:00 PM",
+        "tuesday": "7:00 AM - 11:00 PM",
+        "wednesday": "7:00 AM - 11:00 PM",
+        "thursday": "7:00 AM - 11:00 PM",
+        "friday": "7:00 AM - 12:00 AM",
+        "saturday": "9:00 AM - 12:00 AM",
+        "sunday": "9:00 AM - 11:00 PM"
+      },
+      "tasks": [
+        {
+          "id": "student_center_task_1",
+          "type": "photo",
+          "title": "Capture Campus Spirit",
+          "description": "Take a photo that represents student life at your university",
+          "requirements": [
+            "Photo must be taken inside the Student Center",
+            "Include at least one person in the photo",
+            "Show some aspect of student activities or services"
+          ],
+          "points": 15,
+          "timeLimit": 600
+        }
+      ],
+      "facts": [
+        "The Student Center hosts over 200 events each semester",
+        "It includes dining options, meeting rooms, and recreational facilities",
+        "The building is LEED Gold certified for sustainability"
+      ],
+      "photos": [
+        "/assets/locations/student_center/exterior.jpg",
+        "/assets/locations/student_center/food_court.jpg",
+        "/assets/locations/student_center/lounge.jpg"
+      ]
+    }
+  ],
+  "achievements": [
+    {
+      "id": "first_steps",
+      "name": "First Steps",
+      "description": "Complete your first location task",
+      "icon": "trophy",
+      "rarity": "common",
+      "points": 5,
+      "requirements": {
+        "tasksCompleted": 1
+      }
+    },
+    {
+      "id": "explorer",
+      "name": "Campus Explorer",
+      "description": "Visit 5 different locations",
+      "icon": "compass",
+      "rarity": "uncommon",
+      "points": 25,
+      "requirements": {
+        "locationsVisited": 5
+      }
+    },
+    {
+      "id": "photographer",
+      "name": "Campus Photographer",
+      "description": "Take 10 photos during your treasure hunt",
+      "icon": "camera",
+      "rarity": "uncommon",
+      "points": 20,
+      "requirements": {
+        "photosTaken": 10
+      }
+    },
+    {
+      "id": "team_player",
+      "name": "Team Player",
+      "description": "Complete the treasure hunt with a group of 3 or more",
+      "icon": "users",
+      "rarity": "rare",
+      "points": 30,
+      "requirements": {
+        "groupSize": 3,
+        "gameCompleted": true
+      }
+    },
+    {
+      "id": "speed_runner",
+      "name": "Speed Runner",
+      "description": "Complete the treasure hunt in under 60 minutes",
+      "icon": "clock",
+      "rarity": "epic",
+      "points": 50,
+      "requirements": {
+        "completionTime": 3600,
+        "gameCompleted": true
+      }
+    },
+    {
+      "id": "perfectionist",
+      "name": "Perfectionist",
+      "description": "Complete all tasks with 100% accuracy",
+      "icon": "star",
+      "rarity": "legendary",
+      "points": 100,
+      "requirements": {
+        "accuracy": 100,
+        "gameCompleted": true
+      }
+    }
+  ],
+  "rewards": [
+    {
+      "id": "completion_certificate",
+      "name": "Treasure Hunt Completion Certificate",
+      "description": "A digital certificate commemorating your campus exploration",
+      "type": "certificate",
+      "requirements": {
+        "gameCompleted": true
+      }
+    },
+    {
+      "id": "campus_expert_badge",
+      "name": "Campus Expert Badge",
+      "description": "A special badge for completing all location challenges",
+      "type": "badge",
+      "requirements": {
+        "allTasksCompleted": true
+      }
+    }
+  ],
+  "customization": {
+    "themes": [
+      {
+        "id": "default",
+        "name": "University Default",
+        "description": "Standard university branding theme"
+      },
+      {
+        "id": "seasonal_fall",
+        "name": "Fall Colors",
+        "description": "Autumn-themed colors and imagery"
+      },
+      {
+        "id": "seasonal_spring",
+        "name": "Spring Bloom",
+        "description": "Fresh spring colors and nature themes"
+      }
+    ],
+    "difficulty_levels": [
+      {
+        "id": "easy",
+        "name": "Explorer",
+        "description": "Perfect for first-time visitors",
+        "timeMultiplier": 1.5,
+        "hintAvailability": "unlimited"
+      },
+      {
+        "id": "medium",
+        "name": "Adventurer",
+        "description": "Standard challenge level",
+        "timeMultiplier": 1.0,
+        "hintAvailability": "limited"
+      },
+      {
+        "id": "hard",
+        "name": "Expert",
+        "description": "For experienced treasure hunters",
+        "timeMultiplier": 0.75,
+        "hintAvailability": "none"
+      }
+    ]
+  },
+  "accessibility": {
+    "features": [
+      "Screen reader compatibility",
+      "High contrast mode",
+      "Large text options",
+      "Voice navigation",
+      "Keyboard navigation",
+      "Reduced motion options"
+    ],
+    "languages": [
+      {
+        "code": "en",
+        "name": "English",
+        "nativeName": "English"
+      },
+      {
+        "code": "es",
+        "name": "Spanish",
+        "nativeName": "Español"
+      },
+      {
+        "code": "fr",
+        "name": "French",
+        "nativeName": "Français"
+      }
+    ]
+  },
+  "analytics": {
+    "trackingEvents": [
+      "game_started",
+      "location_visited",
+      "task_completed",
+      "photo_taken",
+      "achievement_unlocked",
+      "game_completed",
+      "game_abandoned"
+    ],
+    "customDimensions": [
+      "university_name",
+      "campus_location",
+      "group_size",
+      "difficulty_level",
+      "completion_time"
+    ]
+  }
+}

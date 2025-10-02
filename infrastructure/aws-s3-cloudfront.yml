@@ -1,0 +1,309 @@
+# AWS CloudFormation Template for S3 and CloudFront Configuration
+# Student Orientation Treasure Hunt - Asset Delivery Infrastructure
+
+AWSTemplateFormatVersion: '2010-09-09'
+Description: 'S3 bucket and CloudFront distribution for TU Dublin Treasure Hunt assets and selfies'
+
+Parameters:
+  Environment:
+    Type: String
+    Default: 'dev'
+    AllowedValues: ['dev', 'staging', 'prod']
+    Description: 'Environment name for resource naming'
+  
+  ProjectName:
+    Type: String
+    Default: 'tudublin-treasure-hunt'
+    Description: 'Project name for resource naming'
+
+Resources:
+  # S3 Bucket for Assets and Selfies
+  AssetsBucket:
+    Type: AWS::S3::Bucket
+    Properties:
+      BucketName: !Sub '${ProjectName}-assets-${Environment}'
+      BucketEncryption:
+        ServerSideEncryptionConfiguration:
+          - ServerSideEncryptionByDefault:
+              SSEAlgorithm: AES256
+      PublicAccessBlockConfiguration:
+        BlockPublicAcls: true
+        BlockPublicPolicy: true
+        IgnorePublicAcls: true
+        RestrictPublicBuckets: true
+      VersioningConfiguration:
+        Status: Enabled
+      LifecycleConfiguration:
+        Rules:
+          # Lifecycle rule for selfies - transition to IA after 30 days, delete after 1 year
+          - Id: SelfieLifecycle
+            Status: Enabled
+            Filter:
+              Prefix: selfies/
+            Transitions:
+              - TransitionInDays: 30
+                StorageClass: STANDARD_IA
+              - TransitionInDays: 90
+                StorageClass: GLACIER
+            ExpirationInDays: 365
+          # Lifecycle rule for game assets - keep indefinitely but transition to IA
+          - Id: GameAssetsLifecycle
+            Status: Enabled
+            Filter:
+              Prefix: game-assets/
+            Transitions:
+              - TransitionInDays: 90
+                StorageClass: STANDARD_IA
+          # Lifecycle rule for advertisement assets
+          - Id: AdAssetsLifecycle
+            Status: Enabled
+            Filter:
+              Prefix: advertisements/
+            Transitions:
+              - TransitionInDays: 60
+                StorageClass: STANDARD_IA
+      CorsConfiguration:
+        CorsRules:
+          - AllowedHeaders: ['*']
+            AllowedMethods: [GET, PUT, POST, DELETE, HEAD]
+            AllowedOrigins: 
+              - 'http://localhost:3000'
+              - 'https://tudublin-tallaght.kojable.com'
+            MaxAge: 3600
+      NotificationConfiguration:
+        CloudWatchConfigurations:
+          - Event: s3:ObjectCreated:*
+            Filter:
+              S3Key:
+                Rules:
+                  - Name: prefix
+                    Value: selfies/
+
+  # CloudFront Origin Access Control
+  OriginAccessControl:
+    Type: AWS::CloudFront::OriginAccessControl
+    Properties:
+      OriginAccessControlConfig:
+        Name: !Sub '${ProjectName}-oac-${Environment}'
+        OriginAccessControlOriginType: s3
+        SigningBehavior: always
+        SigningProtocol: sigv4
+
+  # CloudFront Distribution
+  CloudFrontDistribution:
+    Type: AWS::CloudFront::Distribution
+    Properties:
+      DistributionConfig:
+        Comment: !Sub 'CDN for ${ProjectName} assets - ${Environment}'
+        DefaultRootObject: index.html
+        Enabled: true
+        HttpVersion: http2
+        PriceClass: PriceClass_100  # Use only North America and Europe edge locations
+        Origins:
+          - Id: S3Origin
+            DomainName: !GetAtt AssetsBucket.RegionalDomainName
+            S3OriginConfig:
+              OriginAccessIdentity: ''
+            OriginAccessControlId: !GetAtt OriginAccessControl.Id
+        DefaultCacheBehavior:
+          TargetOriginId: S3Origin
+          ViewerProtocolPolicy: redirect-to-https
+          AllowedMethods: [GET, HEAD, OPTIONS]
+          CachedMethods: [GET, HEAD, OPTIONS]
+          Compress: true
+          CachePolicyId: 4135ea2d-6df8-44a3-9df3-4b5a84be39ad  # CachingOptimized managed policy
+          OriginRequestPolicyId: 88a5eaf4-2fd4-4709-b370-b4c650ea3fcf  # CORS-S3Origin managed policy
+        CacheBehaviors:
+          # Cache behavior for game assets (long cache)
+          - PathPattern: 'game-assets/*'
+            TargetOriginId: S3Origin
+            ViewerProtocolPolicy: redirect-to-https
+            AllowedMethods: [GET, HEAD, OPTIONS]
+            CachedMethods: [GET, HEAD, OPTIONS]
+            Compress: true
+            CachePolicyId: 4135ea2d-6df8-44a3-9df3-4b5a84be39ad
+            TTL:
+              DefaultTTL: 86400  # 1 day
+              MaxTTL: 31536000   # 1 year
+          # Cache behavior for advertisements (medium cache)
+          - PathPattern: 'advertisements/*'
+            TargetOriginId: S3Origin
+            ViewerProtocolPolicy: redirect-to-https
+            AllowedMethods: [GET, HEAD, OPTIONS]
+            CachedMethods: [GET, HEAD, OPTIONS]
+            Compress: true
+            CachePolicyId: 4135ea2d-6df8-44a3-9df3-4b5a84be39ad
+            TTL:
+              DefaultTTL: 3600   # 1 hour
+              MaxTTL: 86400      # 1 day
+          # Cache behavior for selfies (no cache for privacy)
+          - PathPattern: 'selfies/*'
+            TargetOriginId: S3Origin
+            ViewerProtocolPolicy: redirect-to-https
+            AllowedMethods: [GET, HEAD, OPTIONS]
+            CachedMethods: [GET, HEAD]
+            Compress: false
+            CachePolicyId: 4135ea2d-6df8-44a3-9df3-4b5a84be39ad
+            TTL:
+              DefaultTTL: 0      # No cache
+              MaxTTL: 0          # No cache
+
+  # S3 Bucket Policy for CloudFront Access
+  BucketPolicy:
+    Type: AWS::S3::BucketPolicy
+    Properties:
+      Bucket: !Ref AssetsBucket
+      PolicyDocument:
+        Statement:
+          - Sid: AllowCloudFrontServicePrincipal
+            Effect: Allow
+            Principal:
+              Service: cloudfront.amazonaws.com
+            Action: s3:GetObject
+            Resource: !Sub '${AssetsBucket}/*'
+            Condition:
+              StringEquals:
+                'AWS:SourceArn': !Sub 'arn:aws:cloudfront::${AWS::AccountId}:distribution/${CloudFrontDistribution}'
+
+  # IAM Role for Backend Application
+  BackendRole:
+    Type: AWS::IAM::Role
+    Properties:
+      RoleName: !Sub '${ProjectName}-backend-role-${Environment}'
+      AssumeRolePolicyDocument:
+        Version: '2012-10-17'
+        Statement:
+          - Effect: Allow
+            Principal:
+              Service: 
+                - ec2.amazonaws.com
+                - ecs-tasks.amazonaws.com
+            Action: sts:AssumeRole
+      ManagedPolicyArns:
+        - arn:aws:iam::aws:policy/CloudWatchLogsFullAccess
+      Policies:
+        - PolicyName: S3AssetAccess
+          PolicyDocument:
+            Version: '2012-10-17'
+            Statement:
+              # Read access to all assets
+              - Effect: Allow
+                Action:
+                  - s3:GetObject
+                  - s3:GetObjectVersion
+                Resource: !Sub '${AssetsBucket}/*'
+              # Write access only to selfies folder
+              - Effect: Allow
+                Action:
+                  - s3:PutObject
+                  - s3:PutObjectAcl
+                  - s3:DeleteObject
+                Resource: !Sub '${AssetsBucket}/selfies/*'
+              # List bucket contents
+              - Effect: Allow
+                Action:
+                  - s3:ListBucket
+                Resource: !Ref AssetsBucket
+                Condition:
+                  StringLike:
+                    's3:prefix': 
+                      - 'selfies/*'
+                      - 'game-assets/*'
+                      - 'advertisements/*'
+        - PolicyName: CloudFrontInvalidation
+          PolicyDocument:
+            Version: '2012-10-17'
+            Statement:
+              - Effect: Allow
+                Action:
+                  - cloudfront:CreateInvalidation
+                  - cloudfront:GetInvalidation
+                  - cloudfront:ListInvalidations
+                Resource: !Sub 'arn:aws:cloudfront::${AWS::AccountId}:distribution/${CloudFrontDistribution}'
+
+  # IAM Instance Profile for EC2 instances
+  BackendInstanceProfile:
+    Type: AWS::IAM::InstanceProfile
+    Properties:
+      Roles:
+        - !Ref BackendRole
+
+  # IAM User for Development/CI Access
+  DeveloperUser:
+    Type: AWS::IAM::User
+    Properties:
+      UserName: !Sub '${ProjectName}-developer-${Environment}'
+      Policies:
+        - PolicyName: DeveloperS3Access
+          PolicyDocument:
+            Version: '2012-10-17'
+            Statement:
+              # Full access to assets bucket for development
+              - Effect: Allow
+                Action:
+                  - s3:*
+                Resource: 
+                  - !Ref AssetsBucket
+                  - !Sub '${AssetsBucket}/*'
+              # CloudFront invalidation access
+              - Effect: Allow
+                Action:
+                  - cloudfront:CreateInvalidation
+                  - cloudfront:GetInvalidation
+                  - cloudfront:ListInvalidations
+                Resource: !Sub 'arn:aws:cloudfront::${AWS::AccountId}:distribution/${CloudFrontDistribution}'
+
+  # Access Keys for Developer User
+  DeveloperAccessKey:
+    Type: AWS::IAM::AccessKey
+    Properties:
+      UserName: !Ref DeveloperUser
+
+Outputs:
+  BucketName:
+    Description: 'S3 Bucket Name for Assets'
+    Value: !Ref AssetsBucket
+    Export:
+      Name: !Sub '${AWS::StackName}-BucketName'
+
+  BucketDomainName:
+    Description: 'S3 Bucket Domain Name'
+    Value: !GetAtt AssetsBucket.RegionalDomainName
+    Export:
+      Name: !Sub '${AWS::StackName}-BucketDomainName'
+
+  CloudFrontDistributionId:
+    Description: 'CloudFront Distribution ID'
+    Value: !Ref CloudFrontDistribution
+    Export:
+      Name: !Sub '${AWS::StackName}-CloudFrontDistributionId'
+
+  CloudFrontDomainName:
+    Description: 'CloudFront Distribution Domain Name'
+    Value: !GetAtt CloudFrontDistribution.DomainName
+    Export:
+      Name: !Sub '${AWS::StackName}-CloudFrontDomainName'
+
+  CloudFrontDistributionURL:
+    Description: 'CloudFront Distribution URL'
+    Value: !Sub 'https://${CloudFrontDistribution.DomainName}'
+    Export:
+      Name: !Sub '${AWS::StackName}-CloudFrontURL'
+
+  BackendRoleArn:
+    Description: 'IAM Role ARN for Backend Application'
+    Value: !GetAtt BackendRole.Arn
+    Export:
+      Name: !Sub '${AWS::StackName}-BackendRoleArn'
+
+  DeveloperAccessKeyId:
+    Description: 'Access Key ID for Developer User'
+    Value: !Ref DeveloperAccessKey
+    Export:
+      Name: !Sub '${AWS::StackName}-DeveloperAccessKeyId'
+
+  DeveloperSecretAccessKey:
+    Description: 'Secret Access Key for Developer User'
+    Value: !GetAtt DeveloperAccessKey.SecretAccessKey
+    Export:
+      Name: !Sub '${AWS::StackName}-DeveloperSecretAccessKey'

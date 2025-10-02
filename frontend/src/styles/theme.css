@@ -1,0 +1,162 @@
+:root {
+  /* Color Palette from Moodboard */
+  --color-primary: #FFD700; /* Treasure Gold */
+  --color-secondary: #FF6B35; /* Adventure Orange */
+  --color-tertiary: #1E3A8A; /* Deep Ocean Blue */
+  --color-supporting: #CD7F32; /* Weathered Bronze */
+  --color-neutral: #F5F5DC; /* Parchment Cream */
+  --color-accent: #50C878; /* Emerald Green */
+  --color-surface: #C04000; /* Rich Mahogany */
+
+  /* RGB versions for opacity */
+  --color-primary-rgb: 255, 215, 0;
+  --color-secondary-rgb: 255, 107, 53;
+  --color-tertiary-rgb: 30, 58, 138;
+  --color-supporting-rgb: 205, 127, 50;
+  --color-neutral-rgb: 245, 245, 220;
+  --color-accent-rgb: 80, 200, 120;
+  --color-surface-rgb: 192, 64, 0;
+
+  /* Typography from Moodboard */
+  /* Ensure these fonts are imported via @import in global.css */
+  --font-family-primary-heading: 'Cinzel', serif; /* For treasure amounts, titles */
+  --font-family-secondary-heading: 'Poppins', sans-serif; /* For section titles, buttons (using Poppins as a modern alternative to Roboto Condensed) */
+  --font-family-body: 'Poppins', sans-serif; /* For body text, descriptions (using Poppins for modern feel) */
+  --font-family-accent: 'Pirata One', cursive; /* For special decorative text */
+  --font-family-monospace: 'Courier New', Courier, monospace; /* For wallet addresses, transaction IDs */
+
+  /* Updated default font family */
+  --font-family: var(--font-family-body);
+
+  /* Font Sizes (Material Design 3 Type Scale - approximate) */
+  --font-display-large: 3.5625rem; /* 57px */
+  --font-display-medium: 2.8125rem; /* 45px */
+  --font-display-small: 2.25rem; /* 36px */
+
+  --font-headline-large: 2rem; /* 32px */
+  --font-headline-medium: 1.75rem; /* 28px */
+  --font-headline-small: 1.5rem; /* 24px */
+
+  --font-title-large: 1.375rem; /* 22px */
+  --font-title-medium: 1rem; /* 16px - M3 Label Large */
+  --font-title-small: 0.875rem; /* 14px - M3 Label Medium */
+
+  --font-body-large: 1rem; /* 16px */
+  --font-body-medium: 0.875rem; /* 14px */
+  --font-body-small: 0.75rem; /* 12px */
+
+  /* Spacing (Material Design 3 consistent spacing) */
+  --spacing-xxs: 0.25rem; /* 4px */
+  --spacing-xs: 0.5rem;  /* 8px */
+  --spacing-s: 0.75rem;  /* 12px */
+  --spacing-m: 1rem;    /* 16px */
+  --spacing-l: 1.25rem; /* 20px */
+  --spacing-xl: 1.5rem; /* 24px */
+  --spacing-xxl: 2rem;   /* 32px */
+  --spacing-xxxl: 2.5rem;/* 40px */
+
+  /* Border Radius (Material Design 3 shapes) */
+  --border-radius-extra-small: 0.25rem; /* 4px */
+  --border-radius-small: 0.5rem; /* 8px */
+  --border-radius-medium: 0.75rem; /* 12px */
+  --border-radius-large: 1rem; /* 16px */
+  --border-radius-extra-large: 1.75rem; /* 28px */
+  --border-radius-full: 50%; /* For circular elements */
+
+  /* Box Shadow (Material Design 3 Elevations) */
+  --elevation-0: none;
+  --elevation-1: 0px 1px 2px rgba(0, 0, 0, 0.3), 0px 1px 3px 1px rgba(0, 0, 0, 0.15);
+  --elevation-2: 0px 1px 2px rgba(0, 0, 0, 0.3), 0px 2px 6px 2px rgba(0, 0, 0, 0.15);
+  --elevation-3: 0px 4px 8px 3px rgba(0, 0, 0, 0.15), 0px 1px 3px rgba(0, 0, 0, 0.3);
+  --elevation-4: 0px 6px 10px 4px rgba(0, 0, 0, 0.15), 0px 2px 3px rgba(0, 0, 0, 0.3);
+  --elevation-5: 0px 8px 12px 6px rgba(0, 0, 0, 0.15), 0px 4px 4px rgba(0, 0, 0, 0.3);
+
+  /* Transitions - Enhanced for treasure hunt feel */
+  --transition-short: 0.15s cubic-bezier(0.4, 0, 0.2, 1);
+  --transition-medium: 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+  --transition-long: 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+  --transition-bounce: 0.6s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+  --transition-treasure: 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+
+  /* Z-Index */
+  --z-index-default: 1;
+  --z-index-sticky: 100;
+  --z-index-fab: 900;
+  --z-index-drawer: 1000;
+  --z-index-modal: 1050;
+  --z-index-snackbar: 1100;
+  --z-index-tooltip: 1200;
+
+  /* Component Specific Theming Variables */
+  --button-primary-background: var(--color-primary);
+  --button-primary-text: var(--color-surface);
+  --button-secondary-background: var(--color-secondary);
+  --button-secondary-text: var(--color-neutral);
+  --button-tertiary-background: var(--color-tertiary);
+  --button-tertiary-text: var(--color-neutral);
+
+  --card-background: var(--color-neutral);
+  --card-border-color: rgba(var(--color-supporting-rgb), 0.5);
+  --card-shadow: var(--elevation-1);
+  --card-header-background: rgba(var(--color-surface-rgb), 0.05);
+
+  --input-background: rgba(var(--color-surface-rgb), 0.03);
+  --input-border-color: var(--color-supporting);
+  --input-text-color: var(--color-surface);
+  --input-focus-border-color: var(--color-primary);
+  --input-focus-shadow: 0 0 0 2px rgba(var(--color-primary-rgb), 0.3);
+
+  /* Standard error/success/info colors */
+  --color-error: #B00020; /* Standard M3 error color */
+  --color-success: var(--color-accent); /* Using accent for success */
+  --color-info: var(--color-tertiary); /* Using tertiary for info */
+  --color-warning: #FFAB00; /* Standard M3 warning */
+
+  --color-error-rgb: 176,0,32;
+  --color-success-rgb: var(--color-accent-rgb);
+  --color-info-rgb: var(--color-tertiary-rgb);
+  --color-warning-rgb: 255,171,0;
+
+}
+
+/* Utility classes for treasure hunt theme */
+.text-primary-heading { 
+  font-family: var(--font-family-primary-heading); 
+  font-weight: 600;
+  text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.1);
+}
+.text-secondary-heading { 
+  font-family: var(--font-family-secondary-heading); 
+  font-weight: 600; 
+}
+.text-body { 
+  font-family: var(--font-family-body); 
+  font-weight: 400; 
+}
+.text-accent-font { 
+  font-family: var(--font-family-accent); 
+  font-weight: 400;
+  text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.2);
+}
+
+/* Treasure hunt specific utility classes */
+.treasure-glow {
+  box-shadow: 0 0 20px rgba(var(--color-primary-rgb), 0.4);
+  animation: treasureGlow 2s ease-in-out infinite alternate;
+}
+
+.adventure-gradient {
+  background: linear-gradient(135deg, var(--color-primary) 0%, var(--color-secondary) 100%);
+}
+
+.parchment-texture {
+  background-image: 
+    radial-gradient(circle at 20% 80%, rgba(var(--color-supporting-rgb), 0.1) 0%, transparent 50%),
+    radial-gradient(circle at 80% 20%, rgba(var(--color-supporting-rgb), 0.1) 0%, transparent 50%);
+}
+
+/* Enhanced overlay backgrounds */
+.overlay-background {
+  background-color: rgba(var(--color-surface-rgb), 0.7);
+  backdrop-filter: blur(8px);
+}

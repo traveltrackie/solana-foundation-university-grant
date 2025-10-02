@@ -1,0 +1,81 @@
+{
+  "name": "dublin-treasure-hunt-open-source",
+  "version": "1.0.0",
+  "description": "Complete open-source package for Dublin Treasure Hunt - Campus engagement platform for global university deployment",
+  "keywords": [
+    "open-source",
+    "university",
+    "campus-engagement",
+    "treasure-hunt",
+    "mobile-game",
+    "educational",
+    "react",
+    "flask",
+    "aws"
+  ],
+  "author": "Dublin Treasure Hunt Team",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/your-org/dublin-treasure-hunt"
+  },
+  "engines": {
+    "node": ">=16.0.0",
+    "npm": ">=8.0.0",
+    "python": ">=3.8.0"
+  },
+  "scripts": {
+    "install:all": "npm run install:frontend && npm run install:backend",
+    "install:frontend": "cd frontend && npm install",
+    "install:backend": "cd backend && pip install -r requirements.txt",
+    "test": "npm run test:frontend && npm run test:backend && npm run test:e2e",
+    "test:frontend": "cd frontend && npm test -- --coverage --watchAll=false",
+    "test:backend": "cd backend && python -m pytest tests/ --cov=. --cov-report=html",
+    "test:e2e": "npx playwright test",
+    "test:security": "npm audit && npm run test:security:frontend && npm run test:security:backend",
+    "test:security:frontend": "cd frontend && npm audit",
+    "test:security:backend": "cd backend && safety check -r requirements.txt",
+    "lint": "npm run lint:frontend && npm run lint:backend",
+    "lint:frontend": "cd frontend && npm run lint",
+    "lint:backend": "cd backend && flake8 . && black --check .",
+    "lint:fix": "npm run lint:fix:frontend && npm run lint:fix:backend",
+    "lint:fix:frontend": "cd frontend && npm run lint:fix",
+    "lint:fix:backend": "cd backend && black . && isort .",
+    "build": "npm run build:frontend",
+    "build:frontend": "cd frontend && npm run build",
+    "start:dev": "concurrently \"npm run start:backend\" \"npm run start:frontend\"",
+    "start:frontend": "cd frontend && npm start",
+    "start:backend": "cd backend && python app.py",
+    "docker:build": "docker-compose build",
+    "docker:up": "docker-compose up -d",
+    "docker:down": "docker-compose down",
+    "deploy:aws": "./infrastructure/deploy-aws-infrastructure.sh",
+    "performance:test": "lighthouse http://localhost:3000 --output=html --output-path=./reports/lighthouse.html",
+    "accessibility:test": "pa11y http://localhost:3000 --reporter html > ./reports/accessibility.html"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.40.0",
+    "concurrently": "^8.2.2",
+    "lighthouse": "^11.4.0",
+    "pa11y": "^7.0.0",
+    "husky": "^8.0.3",
+    "lint-staged": "^15.2.0"
+  },
+  "husky": {
+    "hooks": {
+      "pre-commit": "lint-staged",
+      "pre-push": "npm test"
+    }
+  },
+  "lint-staged": {
+    "frontend/**/*.{js,jsx,ts,tsx}": [
+      "cd frontend && npm run lint:fix",
+      "git add"
+    ],
+    "backend/**/*.py": [
+      "cd backend && black",
+      "cd backend && isort",
+      "git add"
+    ]
+  }
+}

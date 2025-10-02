@@ -1,0 +1,11 @@
+# Terraform Variables Example
+# Copy this file to terraform.tfvars and customize the values
+
+# Environment (dev, staging, prod)
+environment = "dev"
+
+# Project name for resource naming
+project_name = "tudublin-treasure-hunt"
+
+# AWS region
+aws_region = "eu-west-1"

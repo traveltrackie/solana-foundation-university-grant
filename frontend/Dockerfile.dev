@@ -1,0 +1,31 @@
+# Development Dockerfile for frontend
+FROM node:18-bullseye-slim
+
+WORKDIR /app
+
+# Install Python and build dependencies for native modules
+RUN apt-get update && apt-get install -y \
+    python3 \
+    python3-pip \
+    build-essential \
+    libudev-dev \
+    libusb-1.0-0-dev \
+    && rm -rf /var/lib/apt/lists/*
+
+# Copy package.json and package-lock.json
+COPY package*.json ./
+
+# Install dependencies
+RUN npm ci --legacy-peer-deps || npm install --legacy-peer-deps
+
+# Install specific ajv version to fix compatibility
+RUN npm install ajv@^8.12.0 --legacy-peer-deps
+
+# Set NODE_OPTIONS for development
+ENV NODE_OPTIONS="--max-old-space-size=4096"
+
+# Expose port
+EXPOSE 3000
+
+# Start development server
+CMD ["npm", "start"]

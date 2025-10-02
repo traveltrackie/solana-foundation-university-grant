@@ -1,0 +1,89 @@
+{
+  "university": {
+    "name": "Your University Name",
+    "shortName": "YUN",
+    "campusName": "Main Campus",
+    "website": "https://www.youruniversity.edu",
+    "supportEmail": "support@youruniversity.edu",
+    "adminEmail": "admin@youruniversity.edu",
+    "technicalContact": "tech@youruniversity.edu"
+  },
+  "branding": {
+    "primaryColor": "#003366",
+    "secondaryColor": "#FF6600",
+    "accentColor": "#00CC99",
+    "backgroundColor": "#F8F9FA",
+    "textColor": "#333333",
+    "logoUrl": "/assets/university-logo.png",
+    "faviconUrl": "/assets/favicon.ico",
+    "appleTouchIconUrl": "/assets/apple-touch-icon.png"
+  },
+  "typography": {
+    "primaryFont": "Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif",
+    "headingFont": "Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif",
+    "monoFont": "'JetBrains Mono', 'Fira Code', Consolas, monospace"
+  },
+  "game": {
+    "title": "Campus Treasure Hunt",
+    "description": "Explore your campus and discover hidden treasures!",
+    "welcomeMessage": "Welcome to the adventure!",
+    "characterName": "Koj",
+    "maxParticipantsPerGroup": 10,
+    "gameDurationMinutes": 120,
+    "enableAchievements": true,
+    "enableLeaderboard": true,
+    "enableSocialSharing": true
+  },
+  "features": {
+    "enableBlockchain": false,
+    "enableVideoCharacter": true,
+    "enableOfflineMode": true,
+    "enablePushNotifications": true,
+    "enableAnalytics": true,
+    "enableFeedback": true
+  },
+  "social": {
+    "facebook": "",
+    "twitter": "",
+    "instagram": "",
+    "linkedin": "",
+    "youtube": ""
+  },
+  "contact": {
+    "phone": "+1 (555) 123-4567",
+    "address": "123 University Ave, City, State 12345",
+    "hours": "Monday-Friday 9:00 AM - 5:00 PM"
+  },
+  "legal": {
+    "privacyPolicyUrl": "/privacy-policy",
+    "termsOfServiceUrl": "/terms-of-service",
+    "cookiePolicyUrl": "/cookie-policy",
+    "accessibilityStatementUrl": "/accessibility"
+  },
+  "analytics": {
+    "googleAnalyticsId": "",
+    "facebookPixelId": "",
+    "hotjarId": "",
+    "mixpanelToken": ""
+  },
+  "integrations": {
+    "sso": {
+      "enabled": false,
+      "provider": "saml",
+      "loginUrl": "",
+      "logoutUrl": ""
+    },
+    "lms": {
+      "enabled": false,
+      "provider": "canvas",
+      "apiUrl": "",
+      "apiKey": ""
+    },
+    "studentInformationSystem": {
+      "enabled": false,
+      "provider": "banner",
+      "apiUrl": "",
+      "apiKey": ""
+    }
+  }
+}

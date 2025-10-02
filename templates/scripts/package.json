@@ -1,0 +1,42 @@
+{
+  "name": "campus-treasure-hunt-automation-tools",
+  "version": "1.0.0",
+  "description": "Automated setup and validation tools for Campus Treasure Hunt deployment",
+  "main": "setup-wizard.js",
+  "scripts": {
+    "setup": "node setup-wizard.js",
+    "validate": "node validate-config.js",
+    "health-check": "node health-check.js",
+    "migrate": "node migration-tools.js",
+    "monitor": "node monitoring-setup.js",
+    "start-monitoring": "node ../scripts/monitoring/monitoring-startup.js"
+  },
+  "keywords": [
+    "campus",
+    "treasure-hunt",
+    "automation",
+    "deployment",
+    "monitoring",
+    "validation"
+  ],
+  "author": "Campus Treasure Hunt Team",
+  "license": "MIT",
+  "dependencies": {
+    "nodemailer": "^6.9.0",
+    "js-yaml": "^4.1.0"
+  },
+  "optionalDependencies": {
+    "aws-sdk": "^2.1400.0"
+  },
+  "engines": {
+    "node": ">=16.0.0"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/your-org/campus-treasure-hunt"
+  },
+  "bugs": {
+    "url": "https://github.com/your-org/campus-treasure-hunt/issues"
+  },
+  "homepage": "https://github.com/your-org/campus-treasure-hunt#readme"
+}

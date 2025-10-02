@@ -1,0 +1,319 @@
+{
+  "locations": [
+      {
+          "id": 0,
+          "name": "Students' Union",
+          "type": "location_intro",
+          "character": "Koj",
+          "description": "This is the Students' Union. They organize events, keep students informed, and advocate for our needs—like getting microwaves on campus!",
+          "task": {
+              "character": "Koj",
+              "introduction": "I used to hang out here all the time. For your next clue, find how many Vice Presidents are there in TU Student Union.I frequented this spot. Next clue: find the number of Vice Presidents in TU Student Union.",
+              "question": "Visit [this link](https://tudublinsu.ie/your-union/meet-team) and count VPs",
+              "answer": "7",
+              "type": "keypad",
+              "completion_message": "I'll contact these officers when required!",
+              "hints": [
+                  "Examine the titles located beneath the photographs.",
+                  "Review their titles and collaborate as a team",
+                  "The answer is 4+3"
+              ]
+          },
+          "directions": {
+              "mazeMapsUrl": "https://link.mazemap.com/Mm35NVlH"
+          },
+          "advertisement": {
+              "id": "su_services_ad",
+              "title": "Students' Union Services",
+              "type": "interactive",
+              "content": {
+                  "headline": "Get Involved Today!",
+                  "description": "Join societies, attend events, get support.",
+                  "image": "/assets/images/ads/tudublinsu_insta.png",
+                  "callToAction": "Visit SU desk!",
+                  "interactiveElements": [
+                      {
+                          "type": "button",
+                          "text": "Instagram",
+                          "action": "external_link",
+                          "url": "https://www.instagram.com/tudublinsu/",
+                          "tokenReward": 50
+                      }
+                  ]
+              },
+              "campusRelevant": true,
+              "studentOriented": true
+          }
+      },
+      {
+          "id": 1,
+          "name": "Creative Building - Music",
+          "type": "location_intro",
+          "character": "Koj",
+          "description": "You've arrived at the creative building. TU Dublin School of Art and Design: Ireland's leading art and design educator.",
+          "task": {
+              "character": "Koj",
+              "introduction": "I didn't study computer science here (that was in Central), but I made good friends.",
+              "question": " How many floors does music take up + Number of water fountains on floor 0 + Number of printers on floor 5",
+              "answer": "6",
+              "type": "keypad",
+              "completion_message": "Glad for the water fountains! Off to the next spot.",
+              "hints": [
+                  "Check the directory for music's levels.",
+                  "Ground floor thirst quencher is singular.",
+                  "The top floor has printing pairs."
+              ]
+          },
+          "directions": {
+              "mazeMapsUrl": "https://link.mazemap.com/23GXMyhs"
+          },
+          "advertisement": {
+              "id": "superteam_ad",
+              "title": "Superteam Ireland",
+              "type": "interactive",
+              "content": {
+                  "headline": "Superteam Ireland",
+                  "description": "Expanding the Solana ecosystem in Ireland.",
+                  "image": "/assets/images/ads/superteam_irl.png",
+                  "callToAction": "Explore Bento!",
+                  "interactiveElements": [
+                      {
+                          "type": "button",
+                          "text": "Bento",
+                          "action": "external_link",
+                          "url": "https://bento.me/superteamie",
+                          "tokenReward": 50
+                      }
+                  ]
+              },
+              "campusRelevant": true,
+              "studentOriented": true
+          }
+      },
+      {
+          "id": 2,
+          "name": "Common Room",
+          "type": "location_intro",
+          "character": "Koj",
+          "description": "Bradogue offers a pool table, a ping pong table, and the Student Advice and Advocacy service.",
+          "task": {
+              "character": "Koj",
+              "introduction": "I used the facilities for pool and table tennis. The Student Advice office was incredibly helpful, quickly resolving my SUSI application issues. It embodies mutual support.",
+              "question": "The code is the number of defibrillators in Grangegorman + the room number for student advice!",
+              "answer": "23",
+              "type": "keypad",
+              "completion_message": "Hopefully unnecessary, but good to know they're everywhere. Next spot!",
+              "hints": [
+                  "It's the number of chromosome pairs humans inherit from parents. ",
+                  "This number was famously worn by basketball legend Michael Jordan.",
+                  "It is the ninth prime number in mathematics."
+              ]
+          },
+          "directions": {
+              "mazeMapsUrl": "https://link.mazemap.com/sMOfgjlz"
+          },
+          "advertisement": {
+              "id": "kojable_ad",
+              "title": "AI Search Optimization",
+              "type": "interactive",
+              "content": {
+                  "headline": "Future of Search is AI",
+                  "description": "Your business deserves to be the answer.",
+                  "image": "/assets/images/ads/Kojable.png",
+                  "callToAction": "Learn More",
+                  "interactiveElements": [
+                      {
+                          "type": "button",
+                          "text": "Learn More",
+                          "action": "external_link",
+                          "url": "https://www.kojable.com/",
+                          "tokenReward": 50
+                      }
+                  ]
+              },
+              "campusRelevant": true,
+              "studentOriented": true
+          }
+      },
+      {
+          "id": 3,
+          "name": "Nurse Office",
+          "type": "location_intro",
+          "character": "Koj",
+          "description": "This is the nurses' office! And just next to it, the counselling services!",
+          "task": {
+              "character": "Koj",
+              "introduction": "Get a health checkup here! Few know the cost. I made a puzzle to reveal the prices. ",
+              "question": " The code is: Nurse consultation + blood test + counseling session!",
+              "answer": "15",
+              "type": "keypad",
+              "completion_message": "It's great to have these services, especially the free ones!",
+              "hints": [
+                  "The answer is the product of the first two odd prime numbers (3×5).",
+                  "In tennis, it's the number representing the first point scored in a game.",
+                  "This number is written as XV in Roman numerals."
+              ]
+          },
+          "directions": {
+              "mazeMapsUrl": "https://link.mazemap.com/j4rEBZV9"
+          },
+          "advertisement": {
+              "id": "tu_dublin_shop",
+              "title": "TU Dublin Support",
+              "type": "interactive",
+              "content": {
+                  "headline": "TU Dublin Shop",
+                  "description": "Official Merchandise.",
+                  "image": "/assets/images/ads/tudublin_store.png",
+                  "callToAction": "Visit the Store!",
+                  "interactiveElements": [
+                      {
+                          "type": "button",
+                          "text": "Shop Catalog",
+                          "action": "external_link",
+                          "url": "https://tudublinsu.ie/tudsu/shop",
+                          "tokenReward": 50
+                      }
+                  ]
+              },
+              "campusRelevant": true,
+              "studentOriented": true
+          }        
+      },
+      {
+          "id": 4,
+          "name": "Sports Facility",
+          "type": "location_intro",
+          "character": "Koj",
+          "description": "This is the entrance to the gym! With a cheap membership, you get access to so much top-of-theline equipment!Enter the gym and access top-of-the-line equipment with a cheap membership.",
+          "task": {
+              "character": "Koj",
+              "introduction": "Beyond clubs and societies, staying active on campus is easy. I used the gym and running pitches.",
+              "question": "Numerous training options exist here; examples are visible on the front door. How many sports are depicted around the front door?",
+              "answer": "9",
+              "type": "keypad",
+              "completion_message": "Glad to have many options to stay active!",
+              "hints": [
+                  "This number is the square of three.",
+                  "It's the number of innings in a standard game of baseball.",
+                  "In folklore, this is the number of lives a cat is said to have."
+              ]
+          },
+          "directions": {
+              "mazeMapsUrl": "https://link.mazemap.com/Rp5LGuxJ"
+          },
+            "advertisement": {
+              "id": "kojable_ad",
+              "title": "AI Visbility Problem",
+              "type": "interactive",
+              "content": {
+                  "headline": "Future of Search is AI",
+                  "description": "Your business deserves to be the answer.",
+                  "image": "/assets/images/ads/Kojable.png",
+                  "callToAction": "Learn More",
+                  "interactiveElements": [
+                      {
+                          "type": "button",
+                          "text": "Learn More",
+                          "action": "external_link",
+                          "url": "https://www.kojable.com/",
+                          "tokenReward": 50
+                      }
+                  ]
+              },
+              "campusRelevant": true,
+              "studentOriented": true
+          }
+      },
+      {
+          "id": 5,
+          "name": "Research & Business Building",
+          "type": "location_intro",
+          "character": "Koj",
+          "description": "This unique building is dedicated to business collaborations and PhD research, not classes.",
+          "task": {
+              "character": "Koj",
+              "introduction": "After admiring it from afar, I had a brilliant business idea for this building.",
+              "question": "How many organisations invested into this building?",
+              "answer": "5",
+              "type": "keypad",
+              "completion_message": "I never knew you could go straight from college to starting your own business, all in the same place!",
+              "hints": [
+                  "The number you need is displayed on the door's plaque.",
+                  "You have this many fingers on one hand.",
+                  "It's the number of rings in the Olympic Games logo."
+              ]
+          },
+          "directions": {
+              "mazeMapsUrl": "https://link.mazemap.com/G1rVD4x7"
+          },
+          "advertisement": {
+              "id": "superteam_ad",
+              "title": "Superteam Ireland",
+              "type": "interactive",
+              "content": {
+                  "headline": "Superteam Ireland",
+                  "description": "Expanding the Solana ecosystem in Ireland.",
+                  "image": "/assets/images/ads/superteam_irl.png",
+                  "callToAction": "Explore Bento!",
+                  "interactiveElements": [
+                      {
+                          "type": "button",
+                          "text": "Bento",
+                          "action": "external_link",
+                          "url": "https://bento.me/superteamie",
+                          "tokenReward": 50
+                      }
+                  ]
+              },
+              "campusRelevant": true,
+              "studentOriented": true
+          }
+      },
+      {
+          "id": 6,
+          "name": "Central Quad Building",
+          "type": "location_intro",
+          "character": "Koj",
+          "description": "We offer a wide range of classes, from culinary to computer science, and much more.",
+          "task": {
+              "character": "Koj",
+              "introduction": "The campus's main building features a wall displaying all Sustainable Development Goals (SDGs) next to the culinary outlet.",
+              "question": "Could you please tell me the number for SGD - Health & Wellbeing?",
+              "answer": "3",
+              "type": "keypad",
+              "completion_message": "Sweet! End of the game",
+              "hints": [
+                  "This goal focuses on reducing major global health threats.",
+                  "Often considered the most satisfying number for lists or punchlines, from fairy tales to comedy.",
+                  "It's the number of primary colors needed for a full spectrum. ."
+              ]
+          },
+          "directions": {
+              "mazeMapsUrl": "https://link.mazemap.com/1fR3z0em"
+          },
+            "advertisement": {
+              "id": "kojable_ad",
+              "title": "AI Visbility Problem",
+              "type": "interactive",
+              "content": {
+                  "headline": "Future of Search is AI",
+                  "description": "Your business deserves to be the answer.",
+                  "image": "/assets/images/ads/Kojable.png",
+                  "callToAction": "Learn More",
+                  "interactiveElements": [
+                      {
+                          "type": "button",
+                          "text": "Learn More",
+                          "action": "external_link",
+                          "url": "https://www.kojable.com/",
+                          "tokenReward": 50
+                      }
+                  ]
+              },
+              "campusRelevant": true,
+              "studentOriented": true
+          }
+      }
+  ]
+}

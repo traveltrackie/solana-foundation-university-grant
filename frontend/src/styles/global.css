@@ -1,0 +1,1479 @@
+/* Global.css - Treasure Hunt Theme */
+@import './theme.css'; /* Theme variables first */
+@import './design-system.css'; /* Enhanced design system foundation */
+@import './treasure-animations.css'; /* Enhanced treasure hunt animations */
+@import './animation-performance.css'; /* Animation performance optimizations */
+
+/* Fonts are imported in index.html for better performance */
+
+
+:root {
+  --header-height-desktop: 64px; /* M3 top app bar typically 64dp */
+  --header-height-mobile: 56px;
+  --header-height: var(--header-height-desktop);
+
+  @media (max-width: 768px) {
+    --header-height: var(--header-height-mobile);
+  }
+}
+
+/* Basic Reset and Global Styles */
+html {
+  box-sizing: border-box;
+  font-family: var(--font-family-body);
+  font-size: 16px; /* Base font size */
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  scroll-behavior: smooth;
+}
+
+*, *::before, *::after {
+  box-sizing: inherit;
+  margin: 0;
+  padding: 0;
+}
+
+body, #root {
+  min-height: 100vh;
+  background-color: var(--color-neutral); /* Parchment Cream */
+  color: var(--color-surface); /* Rich Mahogany for default text */
+  font-family: var(--font-family-body); /* Poppins */
+  overflow-x: hidden; /* Prevent horizontal scroll */
+}
+
+.app-container {
+  padding-top: var(--header-height);
+}
+
+/* Enhanced Headings with New Typography System */
+h1 {
+  /* Primary Headlines - Bold 28-32px, Deep Ocean Blue */
+  font-size: var(--typography-primary-headline-size);
+  font-weight: var(--typography-primary-headline-weight);
+  color: var(--typography-primary-headline-color);
+  line-height: var(--typography-primary-headline-line-height);
+  letter-spacing: var(--typography-primary-headline-letter-spacing);
+  font-family: var(--font-family-primary-heading);
+  margin-bottom: var(--spacing-medium);
+}
+
+h2 {
+  /* Secondary Headlines - Semi-bold 22-24px, Adventure Orange */
+  font-size: var(--typography-secondary-headline-size);
+  font-weight: var(--typography-secondary-headline-weight);
+  color: var(--typography-secondary-headline-color);
+  line-height: var(--typography-secondary-headline-line-height);
+  letter-spacing: var(--typography-secondary-headline-letter-spacing);
+  font-family: var(--font-family-secondary-heading);
+  margin-bottom: var(--spacing-medium);
+}
+
+h3, h4, h5, h6 {
+  /* Supporting Text - Regular 14-16px, Weathered Bronze */
+  font-size: var(--typography-supporting-size);
+  font-weight: var(--typography-supporting-weight);
+  color: var(--typography-supporting-color);
+  line-height: var(--typography-supporting-line-height);
+  letter-spacing: var(--typography-supporting-letter-spacing);
+  font-family: var(--font-family-body);
+  margin-bottom: var(--spacing-medium);
+}
+
+/* Body Text Styling */
+p, body {
+  /* Body Text - Regular 16-18px, Rich Mahogany */
+  font-size: var(--typography-body-size);
+  font-weight: var(--typography-body-weight);
+  color: var(--typography-body-color);
+  line-height: var(--typography-body-line-height);
+  letter-spacing: var(--typography-body-letter-spacing);
+  font-family: var(--font-family-body);
+}
+
+/* Call-to-Action Text for buttons and important elements */
+.cta-text, button {
+  /* Call-to-Action Text - Bold 18-20px, high contrast */
+  font-size: var(--typography-cta-size);
+  font-weight: var(--typography-cta-weight);
+  color: var(--typography-cta-color);
+  line-height: var(--typography-cta-line-height);
+  letter-spacing: var(--typography-cta-letter-spacing);
+  font-family: var(--font-family-secondary-heading);
+}
+
+/* Sub-headings using body text styling */
+h3, h4, h5, h6 {
+  font-size: var(--typography-body-size);
+  font-weight: var(--typography-cta-weight);
+  color: var(--typography-body-color);
+  line-height: var(--typography-body-line-height);
+  font-family: var(--font-family-secondary-heading);
+}
+
+h3 { font-size: calc(var(--typography-body-size) * 1.2); }
+h4 { font-size: calc(var(--typography-body-size) * 1.1); }
+h5 { font-size: var(--typography-body-size); }
+h6 { font-size: var(--typography-supporting-size); font-weight: 700; }
+
+
+/* Links */
+a {
+  color: var(--color-secondary); /* Adventure Orange */
+  text-decoration: none;
+  font-weight: 500; /* Poppins Medium for links */
+  transition: color var(--transition-short);
+}
+a:hover, a:focus {
+  color: var(--color-primary); /* Treasure Gold */
+  text-decoration: underline;
+  outline: none; /* Custom focus visible below */
+}
+a:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 2px;
+  border-radius: var(--border-radius-extra-small);
+}
+
+/* Enhanced Paragraphs and Text */
+p {
+  font-size: var(--typography-body-size);
+  font-weight: var(--typography-body-weight);
+  color: var(--typography-body-color);
+  line-height: var(--typography-body-line-height);
+  letter-spacing: var(--typography-body-letter-spacing);
+  font-family: var(--font-family-body);
+  margin-bottom: var(--spacing-medium);
+}
+
+/* Supporting text class for smaller text */
+.supporting-text, small {
+  font-size: var(--typography-supporting-size);
+  font-weight: var(--typography-supporting-weight);
+  color: var(--typography-supporting-color);
+  line-height: var(--typography-supporting-line-height);
+  letter-spacing: var(--typography-supporting-letter-spacing);
+  font-family: var(--font-family-body);
+}
+
+/* Buttons, Inputs, Selects, Textareas */
+button, input, select, textarea {
+  font-family: inherit; /* Inherit from body (Poppins) */
+  font-size: var(--font-body-medium);
+  border-radius: var(--border-radius-medium); /* Default M3ish radius */
+  border: 1px solid var(--input-border-color);
+  padding: var(--spacing-s) var(--spacing-m);
+  transition: all var(--transition-short);
+  background-color: var(--input-background);
+  color: var(--input-text-color);
+}
+input::placeholder, textarea::placeholder {
+  color: rgba(var(--color-surface-rgb), 0.6);
+}
+input:focus, select:focus, textarea:focus {
+  outline: none;
+  border-color: var(--input-focus-border-color);
+  box-shadow: var(--input-focus-shadow);
+}
+button {
+  cursor: pointer;
+  border: none; /* Buttons often have specific styling */
+  font-size: var(--typography-cta-size);
+  font-weight: var(--typography-cta-weight);
+  color: var(--typography-cta-color);
+  line-height: var(--typography-cta-line-height);
+  letter-spacing: var(--typography-cta-letter-spacing);
+  font-family: var(--font-family-secondary-heading);
+  text-transform: none; /* M3 buttons are often sentence case */
+}
+
+/* Enhanced Card Styling for Treasure Hunt Theme */
+.card {
+  background: var(--card-background);
+  background-image: 
+    radial-gradient(circle at 20% 80%, rgba(var(--color-supporting-rgb), 0.03) 0%, transparent 50%),
+    radial-gradient(circle at 80% 20%, rgba(var(--color-supporting-rgb), 0.03) 0%, transparent 50%),
+    linear-gradient(135deg, transparent 0%, rgba(var(--color-primary-rgb), 0.01) 50%, transparent 100%);
+  border-radius: var(--border-radius-large);
+  box-shadow: var(--card-shadow);
+  border: 2px solid rgba(var(--color-supporting-rgb), 0.4);
+  padding: var(--spacing-l);
+  margin-bottom: var(--spacing-l);
+  overflow: hidden;
+  transition: all var(--transition-treasure);
+  position: relative;
+}
+
+.card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: linear-gradient(90deg, var(--color-primary), var(--color-secondary), var(--color-primary));
+  opacity: 0;
+  transition: opacity var(--transition-medium);
+}
+
+.card:hover {
+  box-shadow: var(--elevation-3);
+  transform: translateY(-3px) scale(1.01);
+  border-color: rgba(var(--color-primary-rgb), 0.6);
+}
+
+.card:hover::before {
+  opacity: 1;
+}
+.card-header {
+  padding: var(--spacing-m) var(--spacing-l);
+  margin: calc(-1 * var(--spacing-l)) calc(-1 * var(--spacing-l)) var(--spacing-m); /* Pull header to edges */
+  background-color: var(--card-header-background);
+  border-bottom: 1px solid var(--card-border-color);
+}
+.card-header h4, .card-header h5 { /* Common heading levels for card titles */
+  margin-bottom: 0;
+}
+.card-body {
+  /* Padding is on .card itself, or can be added here if specific */
+}
+.card-actions {
+  padding: var(--spacing-s) var(--spacing-l);
+  display: flex;
+  justify-content: flex-end; /* Common for actions */
+  gap: var(--spacing-s);
+  border-top: 1px solid var(--card-border-color);
+  margin: var(--spacing-m) calc(-1 * var(--spacing-l)) calc(-1 * var(--spacing-l)); /* Pull actions to edges */
+}
+
+
+/* General View Structure */
+.view-container {
+  min-height: calc(100vh - var(--header-height));
+  display: flex;
+  flex-direction: column;
+  /* background-image: url('/assets/images/parchment-texture.png'); /* Optional global texture */
+  /* background-size: cover; */
+}
+.view-main-content {
+  flex: 1;
+  padding: var(--spacing-xl);
+  max-width: 700px; /* Default max width for content */
+  margin: 0 auto; /* Center content */
+  width: 100%;
+}
+.view-game-card { /* Enhanced main card for game views */
+  background: var(--card-background);
+  background-image: 
+    radial-gradient(circle at 25% 25%, rgba(var(--color-primary-rgb), 0.02) 0%, transparent 50%),
+    radial-gradient(circle at 75% 75%, rgba(var(--color-secondary-rgb), 0.02) 0%, transparent 50%);
+  border-radius: var(--border-radius-extra-large);
+  padding: var(--spacing-xl) var(--spacing-l);
+  box-shadow: var(--elevation-3), inset 0 1px 0 rgba(255, 255, 255, 0.1);
+  border: 2px solid rgba(var(--color-supporting-rgb), 0.3);
+  text-align: center;
+  margin-top: var(--spacing-l);
+  animation: bounceIn 0.6s var(--transition-bounce) forwards;
+  opacity: 0;
+  position: relative;
+  overflow: hidden;
+}
+
+.view-game-card::after {
+  content: '';
+  position: absolute;
+  top: -2px;
+  left: -2px;
+  right: -2px;
+  bottom: -2px;
+  background: linear-gradient(45deg, var(--color-primary), var(--color-secondary), var(--color-tertiary), var(--color-primary));
+  border-radius: var(--border-radius-extra-large);
+  z-index: -1;
+  opacity: 0;
+  transition: opacity var(--transition-medium);
+}
+
+.view-game-card:hover::after {
+  opacity: 0.1;
+}
+
+
+/* Action Buttons (Primary, Secondary, etc.) */
+.action-buttons {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-m);
+  width: 100%;
+  margin-top: var(--spacing-xl);
+}
+.button-base { /* Enhanced base styles for treasure hunt theme */
+  min-height: 44px; /* Better touch targets */
+  padding: 0 var(--spacing-l) !important;
+  border-radius: var(--border-radius-extra-large) !important;
+  font-family: var(--font-family-secondary-heading) !important;
+  font-weight: 600 !important;
+  font-size: var(--font-title-small) !important;
+  letter-spacing: 0.02em !important;
+  text-transform: none !important;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--spacing-xs);
+  transition: all var(--transition-treasure);
+  box-shadow: var(--elevation-1);
+  border: none !important;
+  cursor: pointer;
+  position: relative;
+  overflow: hidden;
+}
+
+.button-base::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+  transition: left var(--transition-medium);
+}
+
+.button-base:hover {
+  box-shadow: var(--elevation-3) !important;
+  transform: translateY(-2px) scale(1.02);
+}
+
+.button-base:hover::before {
+  left: 100%;
+}
+
+.button-base:active {
+  transform: translateY(-1px) scale(0.98);
+  box-shadow: var(--elevation-1) !important;
+  transition: all var(--transition-short);
+}
+.button-base:hover, .button-base:focus {
+  text-decoration: none !important; /* Ensure buttons that are links don't get underlined */
+}
+.button-base:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+  box-shadow: none !important;
+  background-color: rgba(var(--color-surface-rgb), 0.12) !important;
+  color: rgba(var(--color-surface-rgb), 0.38) !important;
+}
+.button-base .material-icons-round {
+  font-size: 1.25em; /* Relative to button font size */
+}
+
+.primary-action-button { /* Enhanced treasure gold button */
+  composes: button-base;
+  background: linear-gradient(135deg, var(--color-primary) 0%, #F4D03F 100%) !important;
+  color: var(--button-primary-text) !important;
+  text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.2);
+  font-weight: 700 !important;
+}
+.primary-action-button:hover:not(:disabled) {
+  background: linear-gradient(135deg, #FFE55C 0%, var(--color-primary) 100%) !important;
+  box-shadow: var(--elevation-3), 0 0 20px rgba(var(--color-primary-rgb), 0.4) !important;
+}
+
+.secondary-action-button { /* Enhanced adventure orange button */
+  composes: button-base;
+  background: linear-gradient(135deg, var(--color-secondary) 0%, #FF8C42 100%) !important;
+  color: var(--color-neutral) !important;
+  border: 2px solid rgba(var(--color-supporting-rgb), 0.3) !important;
+  text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.2);
+}
+.secondary-action-button:hover:not(:disabled) {
+  background: linear-gradient(135deg, #FF8C42 0%, var(--color-secondary) 100%) !important;
+  border-color: var(--color-supporting) !important;
+  box-shadow: var(--elevation-2), 0 0 15px rgba(var(--color-secondary-rgb), 0.3) !important;
+}
+
+.tertiary-action-button { /* Text Button Style */
+  composes: button-base;
+  background-color: transparent !important;
+  color: var(--color-tertiary) !important; /* Deep Ocean Blue */
+  box-shadow: none !important;
+  padding: 0 var(--spacing-s) !important; /* Text buttons have less padding */
+}
+.tertiary-action-button:hover:not(:disabled) {
+  background-color: rgba(var(--color-tertiary-rgb), 0.08) !important;
+  box-shadow: none !important;
+  transform: none;
+}
+
+.green-action-button {
+  composes: button-base;
+  background-color: var(--color-accent) !important;
+  color: var(--color-neutral) !important;
+}
+.green-action-button:hover:not(:disabled) {
+  background-color: color-mix(in srgb, var(--color-accent) 90%, black) !important;
+}
+
+.brown-action-button {
+  composes: button-base;
+  background-color: var(--color-supporting) !important;
+  color: var(--color-neutral) !important;
+}
+.brown-action-button:hover:not(:disabled) {
+  background-color: color-mix(in srgb, var(--color-supporting) 90%, black) !important;
+}
+
+/* Header Styles */
+.game-header {
+  background: var(--color-neutral);
+  border-bottom: 1px solid rgba(var(--color-surface-rgb), 0.15);
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: var(--z-index-sticky);
+  height: var(--header-height);
+  box-shadow: var(--elevation-1);
+  animation: slideInHeader 0.3s var(--transition-medium) forwards;
+}
+.header-content {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 var(--spacing-m);
+  gap: var(--spacing-s);
+}
+.header-left-cluster, .header-center-token, .header-right-placeholder {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-s);
+}
+.header-left-cluster { flex: 1; justify-content: flex-start; min-width: 0; }
+.header-center-token { flex: 0 1 auto; }
+.header-right-placeholder { flex: 1; justify-content: flex-end; min-width: 0; }
+
+.progress-info { display: flex; align-items: center; gap: var(--spacing-xs); }
+.progress-text {
+  font-size: var(--font-body-small);
+  font-family: var(--font-family-body);
+  color: var(--color-surface);
+  font-weight: 600; /* Poppins Semibold */
+  white-space: nowrap;
+}
+.progress-cluster-icon { color: var(--color-surface); font-size: 1.25rem; }
+
+.token-display {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-xs);
+  background: linear-gradient(135deg, var(--color-primary) 0%, #F4D03F 100%);
+  border-radius: var(--border-radius-full);
+  padding: var(--spacing-xs) var(--spacing-m);
+  font-weight: 700;
+  color: var(--color-surface);
+  cursor: pointer;
+  transition: all var(--transition-treasure);
+  box-shadow: var(--elevation-2), inset 0 1px 0 rgba(255, 255, 255, 0.3);
+  white-space: nowrap;
+  border: 2px solid rgba(var(--color-supporting-rgb), 0.2);
+  position: relative;
+  overflow: hidden;
+}
+
+.token-display::before {
+  content: '';
+  position: absolute;
+  top: -50%;
+  left: -50%;
+  width: 200%;
+  height: 200%;
+  background: linear-gradient(45deg, transparent 30%, rgba(255, 255, 255, 0.1) 50%, transparent 70%);
+  transform: rotate(45deg);
+  transition: transform var(--transition-long);
+}
+
+.token-display:hover {
+  transform: scale(1.05);
+  box-shadow: var(--elevation-3), 0 0 25px rgba(var(--color-primary-rgb), 0.5);
+  background: linear-gradient(135deg, #FFE55C 0%, var(--color-primary) 100%);
+}
+
+.token-display:hover::before {
+  transform: rotate(45deg) translate(50%, 50%);
+}
+
+.token-pulse-animation {
+  animation: pulseToken 0.5s var(--transition-bounce);
+}
+.token-emoji-icon { /* For the treasure chest icon */
+  font-size: 1.5rem !important; /* Material Icon size */
+  color: var(--color-secondary); /* Adventure Orange */
+}
+.token-count {
+  font-family: var(--font-family-primary-heading); /* Cinzel for count */
+  font-size: var(--font-title-large);
+  color: var(--color-surface);
+}
+
+.header-map-button, .header-help-button, .header-back-button { /* Icon Buttons in Header */
+  composes: button-base; /* Inherit base styles */
+  background-color: transparent !important;
+  color: var(--color-surface) !important;
+  box-shadow: none !important;
+  min-width: 44px !important; /* Updated to meet accessibility requirements */
+  width: 44px !important;
+  height: 44px !important;
+  padding: 0 !important; /* Remove padding for icon-only */
+  border-radius: var(--border-radius-full) !important; /* Circular */
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  /* Touch optimizations */
+  touch-action: manipulation;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* Center icons within buttons */
+.header-map-button .material-icons-round,
+.header-help-button .material-icons-round,
+.header-back-button .material-icons-round {
+  font-size: 20px !important;
+  line-height: 1 !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+}
+
+/* Center button content */
+.header-map-button .button-icon,
+.header-help-button .button-icon,
+.header-back-button .button-icon {
+  margin: 0 !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+}
+
+.header-map-button:hover, .header-help-button:hover, .header-back-button:hover {
+  background-color: rgba(var(--color-surface-rgb), 0.08) !important;
+  transform: none; /* No lift for icon buttons usually */
+}
+
+.header-help-button {
+  border: 1px solid var(--color-supporting) !important;
+}
+
+.header-help-button:hover {
+  border-color: var(--color-primary) !important;
+  color: var(--color-primary) !important;
+}
+
+.header-back-button {
+  margin-right: var(--spacing-xs); /* Small gap between back and map buttons */
+}
+
+/* Focus states for accessibility */
+.header-map-button:focus-visible,
+.header-help-button:focus-visible,
+.header-back-button:focus-visible {
+  outline: 3px solid var(--color-emerald-green) !important;
+  outline-offset: 2px !important;
+}
+
+
+/* Enhanced input field styling - already covered by global input, but can add specifics */
+.form-control { /* If used for specific form controls that need more styling */
+    /* background-color: var(--input-background);
+    border: 1px solid var(--input-border-color);
+    color: var(--input-text-color);
+    border-radius: var(--border-radius-medium);
+    padding: var(--spacing-s) var(--spacing-m);
+    font-weight: 500;
+    box-shadow: none;
+    font-family: var(--font-family-body);
+    transition: border-color var(--transition-short), box-shadow var(--transition-short); */
+}
+/* .form-control::placeholder { color: rgba(var(--color-surface-rgb), 0.6); }
+.form-control:focus {
+    border-color: var(--input-focus-border-color);
+    box-shadow: var(--input-focus-shadow);
+} */
+
+
+/* Enhanced Animations for Treasure Hunt Theme */
+@keyframes fadeIn {
+  from { 
+    opacity: 0; 
+    transform: translateY(12px) scale(0.98); 
+  }
+  to { 
+    opacity: 1; 
+    transform: translateY(0) scale(1); 
+  }
+}
+
+@keyframes slideInHeader {
+  from { 
+    transform: translateY(-100%); 
+    opacity: 0;
+  }
+  to { 
+    transform: translateY(0); 
+    opacity: 1;
+  }
+}
+
+@keyframes spin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+@keyframes treasureGlow {
+  0% { 
+    box-shadow: 0 0 15px rgba(var(--color-primary-rgb), 0.3);
+  }
+  100% { 
+    box-shadow: 0 0 25px rgba(var(--color-primary-rgb), 0.6);
+  }
+}
+
+@keyframes bounceIn {
+  0% {
+    opacity: 0;
+    transform: scale(0.3) translateY(-20px);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.05) translateY(-5px);
+  }
+  70% {
+    transform: scale(0.95) translateY(0);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+@keyframes pulseToken {
+  0% { 
+    transform: scale(1); 
+    box-shadow: var(--elevation-1);
+  }
+  50% { 
+    transform: scale(1.08); 
+    box-shadow: var(--elevation-3), 0 0 20px rgba(var(--color-primary-rgb), 0.4);
+  }
+  100% { 
+    transform: scale(1); 
+    box-shadow: var(--elevation-1);
+  }
+}
+
+@keyframes shimmer {
+  0% {
+    background-position: -200% 0;
+  }
+  100% {
+    background-position: 200% 0;
+  }
+}
+
+@keyframes floatUp {
+  0% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(-50px) scale(0.8);
+  }
+}
+/* Other animations like pulse, gradientShift, shimmer, popProgress, pulseNotification, floatUp can be kept if used */
+/* For example: */
+.loading-spinner {
+    width: 40px;
+    height: 40px;
+    border: 4px solid rgba(var(--color-supporting-rgb), 0.3); /* Weathered Bronze track */
+    border-top: 4px solid var(--color-primary); /* Treasure Gold spinner part */
+    border-radius: 50%;
+    animation: spin 1s linear infinite;
+    margin: 0 auto var(--spacing-m);
+}
+.loading-spinner.large { width: 60px; height: 60px; border-width: 5px; }
+
+
+/* Feedback Messages (Snackbar like) */
+.feedback-message-container {
+    position: fixed;
+    bottom: var(--spacing-xl); /* M3 Snackbars are usually bottom */
+    left: 50%;
+    transform: translateX(-50%);
+    padding: var(--spacing-s) var(--spacing-l);
+    border-radius: var(--border-radius-small); /* M3 Snackbar radius */
+    box-shadow: var(--elevation-3);
+    z-index: var(--z-index-snackbar);
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-s);
+    opacity: 0; /* For animation */
+    animation: fadeIn 0.3s forwards; /* Animate in */
+    max-width: calc(100vw - (2 * var(--spacing-xl)));
+    min-width: 320px; /* Min width for snackbar */
+    pointer-events: all;
+}
+.feedback-message-container.info {
+    background-color: var(--color-tertiary);
+    color: var(--color-neutral);
+}
+.feedback-message-container.success {
+    background-color: var(--color-accent);
+    color: var(--color-neutral);
+}
+.feedback-message-container.error {
+    background-color: var(--color-error);
+    color: var(--color-neutral); /* Assuming neutral contrasts well with error red */
+}
+.feedback-icon { font-size: 1.25rem; }
+.feedback-text { font-size: var(--font-body-medium); flex-grow: 1; }
+.feedback-close-button { /* Text button style for close */
+    composes: button-base;
+    background: transparent !important;
+    color: inherit !important; /* Inherit color from parent message container */
+    box-shadow: none !important;
+    padding: 0 var(--spacing-xs) !important;
+    min-height: auto !important;
+    opacity: 0.8;
+}
+.feedback-close-button:hover { opacity: 1; background-color: rgba(255,255,255,0.1) !important; }
+
+
+/* Modal specific global styles (if Modal.js doesn't handle all of this) */
+.modal-overlay { /* Generic overlay for modals if needed */
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-color: rgba(var(--color-surface-rgb), 0.6); /* Darker overlay */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: var(--z-index-modal);
+  padding: var(--spacing-m);
+  backdrop-filter: blur(3px);
+}
+.modal-content-card { /* Generic content card for modals - Themed for MapModal */
+  /* comsposes: card; -- Assuming 'composes' might not work reliably in global CSS without CSS Modules processing */
+  background-color: var(--color-neutral); /* Parchment Cream */
+  color: var(--color-surface); /* Rich Mahogany for default text */
+  border: 1.5px solid var(--color-supporting); /* Weathered Bronze */
+  border-radius: var(--border-radius-large); /* from .card style */
+  box-shadow: var(--elevation-4); /* Modals are higher, keep this from original */
+  padding: var(--spacing-l); /* Use standard card padding */
+  max-width: 500px; /* Default max width for modals */
+  width: 100%;
+  max-height: 90vh;
+  overflow-y: auto;
+  position: relative; /* For potential absolute positioning of close button if needed */
+}
+
+/* Style for the title within the MapModal if it's inside .modal-content-card */
+.modal-content-card .map-modal-title {
+  color: var(--color-tertiary); /* Deep Ocean Blue */
+  font-family: var(--font-family-primary-heading); /* Cinzel for titles */
+}
+
+/* Ensure the close button in the modal is visible and themed if necessary */
+.modal-content-card .map-modal-close-button {
+  position: absolute;
+  top: var(--spacing-m);
+  right: var(--spacing-m);
+  color: var(--color-surface); /* Rich Mahogany, or supporting for less emphasis */
+  background: transparent;
+  border: none;
+  font-size: 1.5rem; /* Ensure icon is large enough */
+  z-index: 10; /* Above other content */
+}
+.modal-content-card .map-modal-close-button:hover {
+  color: var(--color-primary); /* Treasure Gold on hover */
+}
+
+
+.modal-header {
+  padding: var(--spacing-l);
+  border-bottom: 1px solid var(--card-border-color);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.modal-header h3, .modal-header h4 { margin-bottom: 0; }
+.modal-body {
+  padding: var(--spacing-l);
+}
+.modal-footer {
+  padding: var(--spacing-m) var(--spacing-l);
+  border-top: 1px solid var(--card-border-color);
+  display: flex;
+  justify-content: flex-end;
+  gap: var(--spacing-s);
+}
+.modal-close-button { /* Icon button for modal close */
+    composes: button-base;
+    background: transparent !important;
+    color: var(--color-surface) !important;
+    box-shadow: none !important;
+    min-width: 36px !important; width: 36px !important; height: 36px !important;
+    padding: 0 !important;
+    border-radius: var(--border-radius-full) !important;
+}
+.modal-close-button:hover { background-color: rgba(var(--color-surface-rgb), 0.08) !important; }
+
+
+/* Transaction List specific items - can be themed here or in component */
+.transaction-item {
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-m);
+    padding: var(--spacing-s) 0; /* Minimal vertical padding for list items */
+    border-bottom: 1px solid rgba(var(--color-supporting-rgb), 0.2);
+}
+.transaction-item:last-child { border-bottom: none; }
+
+.transaction-icon-wrapper {
+  width: 40px; height: 40px;
+  border-radius: var(--border-radius-full);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.25rem; /* Icon size */
+}
+.transaction-item.earned .transaction-icon-wrapper,
+.transaction-item.reward .transaction-icon-wrapper {
+  background-color: rgba(var(--color-accent-rgb), 0.15);
+  color: var(--color-accent);
+}
+.transaction-item.transfer .transaction-icon-wrapper,
+.transaction-item.spent .transaction-icon-wrapper {
+  background-color: rgba(var(--color-secondary-rgb), 0.15);
+  color: var(--color-secondary);
+}
+.transaction-amount.earned, .transaction-amount.reward { color: var(--color-accent); }
+.transaction-amount.transfer, .transaction-amount.spent { color: var(--color-secondary); }
+
+
+/* Responsive Design Adjustments */
+@media (max-width: 768px) { /* Tablet and smaller */
+  :root {
+    /* --header-height already handled by media query in its definition */
+  }
+  .view-main-content {
+    padding: var(--spacing-l);
+  }
+  .view-game-card {
+    padding: var(--spacing-l);
+    margin-top: var(--spacing-m);
+  }
+  .action-buttons {
+    gap: var(--spacing-s);
+    margin-top: var(--spacing-l);
+  }
+  .button-base {
+    min-height: 44px; /* Slightly larger for touch on mobile */
+  }
+  h1 { font-size: var(--font-headline-small); }
+  h2 { font-size: var(--font-title-large); }
+}
+
+@media (max-width: 480px) { /* Small mobile */
+  .view-main-content {
+    padding: var(--spacing-m);
+  }
+  .view-game-card {
+    border-radius: var(--border-radius-large); /* Slightly smaller radius for small screens */
+  }
+  .header-content {
+    padding: 0 var(--spacing-s);
+    gap: var(--spacing-xs);
+  }
+  .token-display {
+    padding: var(--spacing-xs) var(--spacing-s);
+    gap: var(--spacing-xs);
+  }
+  .token-emoji-icon { font-size: 1.25rem !important; }
+  .token-count { font-size: var(--font-title-medium); }
+  .progress-text { font-size: var(--font-body-small); }
+  .progress-cluster-icon { font-size: 1rem; }
+
+  .feedback-message-container {
+    bottom: var(--spacing-m);
+    left: var(--spacing-m);
+    right: var(--spacing-m);
+    transform: none;
+    width: auto;
+    max-width: none;
+    min-width: 0;
+  }
+}
+
+
+/* Reduced motion & High Contrast preferences */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+@media (prefers-contrast: high) {
+  :root {
+    --color-primary: #000000;
+    --color-secondary: #000000;
+    --color-tertiary: #000000;
+    --color-supporting: #000000;
+    --color-neutral: #FFFFFF;
+    --color-accent: #000000;
+    --color-surface: #000000;
+  }
+  
+  body { 
+    background-color: white !important; 
+    color: black !important; 
+  }
+  
+  .card, .view-game-card, .modal-content-card {
+    border: 3px solid black !important;
+    background-color: white !important;
+    color: black !important;
+  }
+  
+  .primary-action-button { 
+    background: black !important; 
+    color: white !important; 
+    border: 2px solid black !important;
+  }
+  
+  .secondary-action-button {
+    background: white !important;
+    color: black !important;
+    border: 3px solid black !important;
+  }
+  
+  .token-display {
+    background: black !important;
+    color: white !important;
+    border: 2px solid black !important;
+  }
+  
+  .falling-item {
+    background: black !important;
+    border: 2px solid black !important;
+  }
+}
+
+/* Enhanced Focus Styles for Accessibility */
+*:focus-visible {
+  outline: 3px solid var(--color-accent);
+  outline-offset: 2px;
+  box-shadow: 0 0 0 1px var(--color-neutral), 0 0 8px rgba(var(--color-accent-rgb), 0.4);
+  border-radius: var(--border-radius-small);
+}
+
+input:focus-visible, textarea:focus-visible, select:focus-visible {
+  outline: 3px solid var(--input-focus-border-color);
+  outline-offset: 1px;
+  border-color: var(--input-focus-border-color);
+  box-shadow: 0 0 0 1px var(--color-neutral), 0 0 8px rgba(var(--color-primary-rgb), 0.3);
+}
+
+button:focus-visible {
+  outline: 3px solid var(--color-accent);
+  outline-offset: 2px;
+  box-shadow: var(--elevation-2), 0 0 0 1px var(--color-neutral), 0 0 12px rgba(var(--color-accent-rgb), 0.5);
+}
+
+/* Skip to main content link for screen readers */
+.skip-link {
+  position: absolute;
+  top: -40px;
+  left: 6px;
+  background: var(--color-tertiary);
+  color: var(--color-neutral);
+  padding: 8px;
+  text-decoration: none;
+  border-radius: var(--border-radius-small);
+  z-index: var(--z-index-modal);
+  font-weight: 600;
+}
+
+.skip-link:focus {
+  top: 6px;
+}
+
+
+/* Falling Items Animation */
+.falling-item-container {
+  position: fixed; /* Or absolute, depending on desired containment. Fixed for viewport-wide. */
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none; /* Allow clicks to pass through */
+  overflow: hidden;
+  z-index: var(--z-index-tooltip); /* Above most content, but below modals if necessary */
+}
+
+.falling-item {
+  position: absolute;
+  top: -60px;
+  width: 24px;
+  height: 24px;
+  background: linear-gradient(135deg, var(--color-primary) 0%, #F4D03F 100%);
+  border-radius: 50%;
+  opacity: 0.95;
+  animation: treasureFall 3.5s cubic-bezier(0.25, 0.46, 0.45, 0.94) forwards;
+  box-shadow: 
+    0 2px 8px rgba(0, 0, 0, 0.2),
+    inset 0 1px 0 rgba(255, 255, 255, 0.3);
+  border: 2px solid rgba(var(--color-supporting-rgb), 0.3);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 12px; /* For a potential character inside like '$' or a star */
+  color: var(--color-surface); /* Rich Mahogany, if text is used */
+}
+
+/* Optional: Add a pseudo-element for a glint or detail */
+.falling-item::before {
+  content: '';
+  position: absolute;
+  width: 6px;
+  height: 6px;
+  background-color: #FFFACD; /* Lemon Chiffon, for a highlight */
+  border-radius: 50%;
+  top: 4px;
+  left: 4px;
+  opacity: 0.7;
+}
+
+
+@keyframes treasureFall {
+  0% {
+    transform: translateY(0) rotate(0deg) scale(0.8);
+    opacity: 0;
+  }
+  10% {
+    opacity: 0.95;
+    transform: translateY(10vh) rotate(36deg) scale(1);
+  }
+  90% {
+    opacity: 0.7;
+    transform: translateY(90vh) rotate(684deg) scale(0.9);
+  }
+  100% {
+    transform: translateY(100vh) rotate(720deg) scale(0.6);
+    opacity: 0;
+  }
+}
+
+/* Error Boundary Styles */
+.error-boundary {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 100vh;
+  padding: var(--spacing-l);
+  background: linear-gradient(135deg, var(--color-neutral) 0%, #F8F9FA 100%);
+}
+
+.error-boundary-content {
+  text-align: center;
+  max-width: 500px;
+  padding: var(--spacing-xl);
+  background: white;
+  border-radius: var(--border-radius-large);
+  box-shadow: var(--shadow-medium);
+  border: 1px solid var(--color-outline);
+}
+
+.error-boundary .error-icon {
+  font-size: 64px;
+  color: var(--color-error);
+  margin-bottom: var(--spacing-m);
+}
+
+.error-boundary h2 {
+  color: var(--color-error);
+  margin-bottom: var(--spacing-s);
+}
+
+.error-boundary p {
+  color: var(--color-on-surface-variant);
+  margin-bottom: var(--spacing-l);
+}
+
+.error-actions {
+  display: flex;
+  gap: var(--spacing-m);
+  justify-content: center;
+  margin-bottom: var(--spacing-l);
+}
+
+.error-actions button {
+  padding: var(--spacing-s) var(--spacing-l);
+  border-radius: var(--border-radius-medium);
+  border: none;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all var(--transition-short);
+}
+
+.retry-button {
+  background: var(--color-primary);
+  color: var(--color-on-primary);
+}
+
+.retry-button:hover {
+  background: var(--color-primary-dark);
+}
+
+.refresh-button {
+  background: var(--color-outline);
+  color: var(--color-on-surface);
+}
+
+.refresh-button:hover {
+  background: var(--color-outline-variant);
+}
+
+.error-details {
+  text-align: left;
+  margin-top: var(--spacing-m);
+  padding: var(--spacing-m);
+  background: var(--color-surface-variant);
+  border-radius: var(--border-radius-small);
+  font-size: var(--font-body-small);
+}
+
+.error-details pre {
+  white-space: pre-wrap;
+  word-break: break-word;
+  font-family: 'Courier New', monospace;
+  font-size: 12px;
+  color: var(--color-error);
+}
+
+@keyframes fall {
+  0% {
+    transform: translateY(0) rotate(0deg);
+    opacity: 0.9;
+  }
+  100% {
+    transform: translateY(100vh) rotate(720deg);
+    opacity: 0;
+  }
+}
+
+/* Print Styles */
+@media print {
+  body {
+    background-color: #FFFFFF !important;
+    color: #000000 !important;
+    font-size: 12pt;
+  }
+  .game-header, .feedback-message-container, .debug-info, .modal-overlay {
+    display: none !important;
+  }
+  .app-container { padding-top: 0; }
+  .card, .view-game-card, .page-content, .modal-content-card {
+    box-shadow: none !important;
+    border: 1px solid #AAAAAA !important;
+    background-color: #FFFFFF !important;
+  }
+  a { color: #0000EE !important; text-decoration: underline !important; }
+}
+
+/* Final check on default text color and body font for root elements */
+html, body, #root {
+    font-family: var(--font-family-body);
+    color: var(--color-surface); /* Default text color */
+    background-color: var(--color-neutral); /* Default background */
+}
+
+/* Celebration Particle Effects */
+.particle-container {
+  position: absolute; /* Relative to its positioned parent, or fixed for viewport */
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  overflow: hidden;
+  z-index: 0; /* Ensure it's behind main UI content of the stage but above stage background */
+}
+
+.particle {
+  position: absolute;
+  will-change: transform, opacity;
+  font-size: 10px; /* Base size, will be varied by JS or specific classes */
+  user-select: none;
+  line-height: 1; /* Ensure character doesn't take extra space */
+  /* --random-x and --random-rot will be set via inline style from JS */
+}
+
+.star-particle::before {
+  content: '★';
+}
+
+.flower-particle::before {
+  content: '✿';
+}
+
+/* Animations */
+@keyframes confettiBurst {
+  0% {
+    transform: translateY(-10vh) scale(0.3) rotate(0deg);
+    opacity: 1;
+  }
+  20% { /* Quick outward motion */
+    transform: translateY(10vh) scale(1) rotate(calc(var(--random-rot, 0.5) * 60deg));
+    opacity: 0.9;
+  }
+  100% { /* Fall down and fade */
+    transform: translateY(100vh) scale(0.2) rotate(calc(var(--random-rot, 0.5) * 360deg));
+    opacity: 0;
+  }
+}
+
+
+@keyframes gentleFloat { /* Upward float for background */
+  0% {
+    transform: translateY(5vh) rotate(0deg) scale(0.8); /* Start slightly lower and smaller */
+    opacity: 0;
+  }
+  20%, 80% { /* Visible for a good portion */
+    opacity: 0.7; /* Max opacity for background particles */
+  }
+  100% {
+    transform: translateY(-100vh) rotate(calc(var(--random-rot, 0.5) * 180deg)) scale(1);
+    opacity: 0;
+  }
+}
+
+@keyframes twinkle {
+  0%, 100% { opacity: 0.4; transform: scale(0.9); }
+  50% { opacity: 0.8; transform: scale(1.1); }
+}
+/*
+ WCAG 2.1 AA Compliance Enhancements */
+
+/* Ensure minimum contrast ratios */
+.low-contrast-fix {
+  color: var(--color-surface) !important;
+  background-color: var(--color-neutral) !important;
+}
+
+/* Screen reader only content */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* Focus management for modals */
+.modal-focus-trap {
+  position: relative;
+}
+
+.modal-focus-trap:focus {
+  outline: none;
+}
+
+/* Enhanced button states for accessibility */
+button:disabled,
+input:disabled,
+select:disabled,
+textarea:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+  background-color: rgba(var(--color-surface-rgb), 0.1) !important;
+  color: rgba(var(--color-surface-rgb), 0.5) !important;
+}
+
+/* Loading state accessibility */
+.loading-content[aria-busy="true"] {
+  position: relative;
+}
+
+.loading-content[aria-busy="true"]::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(var(--color-neutral-rgb), 0.8);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Error state styling */
+.error-state {
+  border: 2px solid var(--color-error) !important;
+  background-color: rgba(var(--color-error-rgb), 0.05) !important;
+}
+
+.error-message {
+  color: var(--color-error);
+  font-weight: 600;
+  margin-top: var(--spacing-xs);
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-xs);
+}
+
+.error-message::before {
+  content: '⚠️';
+  font-size: 1rem;
+}
+
+/* Success state styling */
+.success-state {
+  border: 2px solid var(--color-accent) !important;
+  background-color: rgba(var(--color-accent-rgb), 0.05) !important;
+}
+
+.success-message {
+  color: var(--color-accent);
+  font-weight: 600;
+  margin-top: var(--spacing-xs);
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-xs);
+}
+
+.success-message::before {
+  content: '✅';
+  font-size: 1rem;
+}
+
+/* Enhanced link styles for better accessibility */
+a:not(.button-base) {
+  text-decoration: underline;
+  text-underline-offset: 2px;
+  text-decoration-thickness: 2px;
+}
+
+a:not(.button-base):hover {
+  text-decoration-thickness: 3px;
+}
+
+/* Improved table accessibility (if tables are used) */
+table {
+  border-collapse: collapse;
+  width: 100%;
+}
+
+th, td {
+  border: 1px solid rgba(var(--color-supporting-rgb), 0.3);
+  padding: var(--spacing-s);
+  text-align: left;
+}
+
+th {
+  background-color: rgba(var(--color-primary-rgb), 0.1);
+  font-weight: 600;
+}
+
+/* List improvements */
+ul, ol {
+  padding-left: var(--spacing-xl);
+}
+
+li {
+  margin-bottom: var(--spacing-xs);
+}
+
+/* Form improvements */
+label {
+  font-weight: 600;
+  margin-bottom: var(--spacing-xs);
+  display: block;
+  color: var(--color-surface);
+}
+
+.required-field::after {
+  content: ' *';
+  color: var(--color-error);
+}
+
+fieldset {
+  border: 2px solid rgba(var(--color-supporting-rgb), 0.3);
+  border-radius: var(--border-radius-medium);
+  padding: var(--spacing-m);
+  margin-bottom: var(--spacing-m);
+}
+
+legend {
+  font-weight: 600;
+  padding: 0 var(--spacing-s);
+  color: var(--color-tertiary);
+}
+
+/* Enhanced mobile accessibility */
+@media (max-width: 768px) {
+  /* Larger touch targets */
+  button, 
+  input[type="button"], 
+  input[type="submit"], 
+  input[type="reset"],
+  .clickable {
+    min-height: 44px;
+    min-width: 44px;
+  }
+  
+  /* Better spacing for mobile */
+  .action-buttons {
+    gap: var(--spacing-m);
+  }
+  
+  /* Improved text sizing */
+  body {
+    font-size: 16px; /* Prevent zoom on iOS */
+  }
+  
+  input, textarea, select {
+    font-size: 16px; /* Prevent zoom on iOS */
+  }
+}
+
+/* Print accessibility */
+@media print {
+  /* Ensure good contrast in print */
+  * {
+    color: black !important;
+    background: white !important;
+  }
+  
+  /* Show URLs for links */
+  a::after {
+    content: " (" attr(href) ")";
+    font-size: 0.8em;
+  }
+  
+  /* Hide interactive elements */
+  button, input, select, textarea {
+    display: none !important;
+  }
+}

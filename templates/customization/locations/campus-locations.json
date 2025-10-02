@@ -1,0 +1,543 @@
+{
+  "campus": {
+    "name": "Your University Campus",
+    "address": "123 University Ave, City, State 12345",
+    "coordinates": {
+      "latitude": 40.7128,
+      "longitude": -74.0060
+    },
+    "timezone": "America/New_York",
+    "emergencyContact": "+1 (555) 911-HELP",
+    "campusSize": "200 acres",
+    "established": 1965,
+    "studentPopulation": 15000
+  },
+  "buildings": [
+    {
+      "id": "administration",
+      "name": "Administration Building",
+      "shortName": "Admin",
+      "buildingCode": "ADMIN",
+      "description": "Main administrative offices and student services",
+      "coordinates": {
+        "latitude": 40.7128,
+        "longitude": -74.0060
+      },
+      "address": "100 Campus Drive",
+      "floors": 3,
+      "yearBuilt": 1965,
+      "accessibility": {
+        "wheelchairAccessible": true,
+        "elevatorAccess": true,
+        "restrooms": true,
+        "parking": true,
+        "hearingLoop": false
+      },
+      "departments": [
+        "Admissions",
+        "Registrar",
+        "Financial Aid",
+        "Student Affairs",
+        "President's Office"
+      ],
+      "operatingHours": {
+        "monday": "8:00 AM - 5:00 PM",
+        "tuesday": "8:00 AM - 5:00 PM",
+        "wednesday": "8:00 AM - 5:00 PM",
+        "thursday": "8:00 AM - 5:00 PM",
+        "friday": "8:00 AM - 5:00 PM",
+        "saturday": "Closed",
+        "sunday": "Closed"
+      },
+      "amenities": [
+        "Information Desk",
+        "ATM",
+        "Vending Machines",
+        "WiFi",
+        "Study Areas"
+      ],
+      "photos": [
+        "/assets/buildings/administration/exterior.jpg",
+        "/assets/buildings/administration/lobby.jpg",
+        "/assets/buildings/administration/offices.jpg"
+      ]
+    },
+    {
+      "id": "library",
+      "name": "University Library",
+      "shortName": "Library",
+      "buildingCode": "LIB",
+      "description": "Main library with extensive collections and study spaces",
+      "coordinates": {
+        "latitude": 40.7130,
+        "longitude": -74.0058
+      },
+      "address": "200 Knowledge Way",
+      "floors": 5,
+      "yearBuilt": 1970,
+      "lastRenovated": 2020,
+      "accessibility": {
+        "wheelchairAccessible": true,
+        "elevatorAccess": true,
+        "restrooms": true,
+        "parking": true,
+        "hearingLoop": true
+      },
+      "collections": {
+        "books": 500000,
+        "digitalResources": 100000,
+        "periodicals": 2500,
+        "specialCollections": 50
+      },
+      "operatingHours": {
+        "monday": "7:00 AM - 12:00 AM",
+        "tuesday": "7:00 AM - 12:00 AM",
+        "wednesday": "7:00 AM - 12:00 AM",
+        "thursday": "7:00 AM - 12:00 AM",
+        "friday": "7:00 AM - 10:00 PM",
+        "saturday": "9:00 AM - 10:00 PM",
+        "sunday": "10:00 AM - 12:00 AM"
+      },
+      "specialHours": {
+        "finals": "24/7",
+        "summer": "Reduced hours",
+        "holidays": "Closed"
+      },
+      "amenities": [
+        "Study Rooms",
+        "Computer Lab",
+        "Printing Services",
+        "Café",
+        "Silent Study Areas",
+        "Group Study Areas",
+        "Research Assistance"
+      ],
+      "photos": [
+        "/assets/buildings/library/exterior.jpg",
+        "/assets/buildings/library/reading_room.jpg",
+        "/assets/buildings/library/stacks.jpg",
+        "/assets/buildings/library/study_rooms.jpg"
+      ]
+    },
+    {
+      "id": "student_center",
+      "name": "Student Center",
+      "shortName": "Student Center",
+      "buildingCode": "SC",
+      "description": "Hub of student life with dining, recreation, and meeting spaces",
+      "coordinates": {
+        "latitude": 40.7125,
+        "longitude": -74.0062
+      },
+      "address": "300 Student Life Plaza",
+      "floors": 4,
+      "yearBuilt": 1985,
+      "lastRenovated": 2018,
+      "accessibility": {
+        "wheelchairAccessible": true,
+        "elevatorAccess": true,
+        "restrooms": true,
+        "parking": true,
+        "hearingLoop": true
+      },
+      "operatingHours": {
+        "monday": "6:00 AM - 12:00 AM",
+        "tuesday": "6:00 AM - 12:00 AM",
+        "wednesday": "6:00 AM - 12:00 AM",
+        "thursday": "6:00 AM - 12:00 AM",
+        "friday": "6:00 AM - 2:00 AM",
+        "saturday": "8:00 AM - 2:00 AM",
+        "sunday": "8:00 AM - 12:00 AM"
+      },
+      "dining": [
+        {
+          "name": "Main Dining Hall",
+          "type": "buffet",
+          "cuisine": "International",
+          "hours": "7:00 AM - 9:00 PM"
+        },
+        {
+          "name": "Campus Café",
+          "type": "café",
+          "cuisine": "Coffee & Light Meals",
+          "hours": "6:00 AM - 10:00 PM"
+        },
+        {
+          "name": "Pizza Corner",
+          "type": "fast_food",
+          "cuisine": "Pizza & Subs",
+          "hours": "11:00 AM - 11:00 PM"
+        }
+      ],
+      "amenities": [
+        "Food Court",
+        "Game Room",
+        "Bowling Alley",
+        "Meeting Rooms",
+        "Student Organization Offices",
+        "ATM",
+        "Bookstore",
+        "Post Office"
+      ],
+      "photos": [
+        "/assets/buildings/student_center/exterior.jpg",
+        "/assets/buildings/student_center/food_court.jpg",
+        "/assets/buildings/student_center/game_room.jpg",
+        "/assets/buildings/student_center/lounge.jpg"
+      ]
+    },
+    {
+      "id": "science_building",
+      "name": "Science and Technology Building",
+      "shortName": "Science Building",
+      "buildingCode": "SCI",
+      "description": "State-of-the-art laboratories and classrooms for STEM programs",
+      "coordinates": {
+        "latitude": 40.7132,
+        "longitude": -74.0055
+      },
+      "address": "400 Innovation Drive",
+      "floors": 6,
+      "yearBuilt": 2015,
+      "accessibility": {
+        "wheelchairAccessible": true,
+        "elevatorAccess": true,
+        "restrooms": true,
+        "parking": true,
+        "hearingLoop": true
+      },
+      "departments": [
+        "Biology",
+        "Chemistry",
+        "Physics",
+        "Computer Science",
+        "Engineering",
+        "Mathematics"
+      ],
+      "laboratories": [
+        "General Chemistry Labs",
+        "Organic Chemistry Labs",
+        "Biology Research Labs",
+        "Physics Labs",
+        "Computer Labs",
+        "Engineering Workshop"
+      ],
+      "operatingHours": {
+        "monday": "6:00 AM - 11:00 PM",
+        "tuesday": "6:00 AM - 11:00 PM",
+        "wednesday": "6:00 AM - 11:00 PM",
+        "thursday": "6:00 AM - 11:00 PM",
+        "friday": "6:00 AM - 10:00 PM",
+        "saturday": "8:00 AM - 8:00 PM",
+        "sunday": "10:00 AM - 10:00 PM"
+      },
+      "amenities": [
+        "Research Labs",
+        "Computer Labs",
+        "Study Areas",
+        "Vending Machines",
+        "Emergency Shower Stations",
+        "Fume Hoods"
+      ],
+      "photos": [
+        "/assets/buildings/science/exterior.jpg",
+        "/assets/buildings/science/laboratory.jpg",
+        "/assets/buildings/science/computer_lab.jpg",
+        "/assets/buildings/science/lecture_hall.jpg"
+      ]
+    },
+    {
+      "id": "gymnasium",
+      "name": "Athletic Center",
+      "shortName": "Gym",
+      "buildingCode": "GYM",
+      "description": "Comprehensive fitness and athletic facilities",
+      "coordinates": {
+        "latitude": 40.7120,
+        "longitude": -74.0065
+      },
+      "address": "500 Athletic Way",
+      "floors": 3,
+      "yearBuilt": 1980,
+      "lastRenovated": 2019,
+      "accessibility": {
+        "wheelchairAccessible": true,
+        "elevatorAccess": true,
+        "restrooms": true,
+        "parking": true,
+        "hearingLoop": false
+      },
+      "facilities": [
+        "Main Gymnasium",
+        "Fitness Center",
+        "Swimming Pool",
+        "Track",
+        "Racquetball Courts",
+        "Dance Studio",
+        "Locker Rooms"
+      ],
+      "operatingHours": {
+        "monday": "5:00 AM - 11:00 PM",
+        "tuesday": "5:00 AM - 11:00 PM",
+        "wednesday": "5:00 AM - 11:00 PM",
+        "thursday": "5:00 AM - 11:00 PM",
+        "friday": "5:00 AM - 10:00 PM",
+        "saturday": "7:00 AM - 10:00 PM",
+        "sunday": "8:00 AM - 10:00 PM"
+      },
+      "sports": [
+        "Basketball",
+        "Volleyball",
+        "Swimming",
+        "Track and Field",
+        "Tennis",
+        "Soccer",
+        "Baseball"
+      ],
+      "amenities": [
+        "Equipment Rental",
+        "Personal Training",
+        "Group Fitness Classes",
+        "Locker Rental",
+        "Pro Shop",
+        "Sports Medicine Clinic"
+      ],
+      "photos": [
+        "/assets/buildings/gymnasium/exterior.jpg",
+        "/assets/buildings/gymnasium/main_gym.jpg",
+        "/assets/buildings/gymnasium/fitness_center.jpg",
+        "/assets/buildings/gymnasium/pool.jpg"
+      ]
+    }
+  ],
+  "outdoor_spaces": [
+    {
+      "id": "main_quad",
+      "name": "Main Quadrangle",
+      "shortName": "Main Quad",
+      "description": "Central green space surrounded by academic buildings",
+      "coordinates": {
+        "latitude": 40.7128,
+        "longitude": -74.0059
+      },
+      "area": "5 acres",
+      "features": [
+        "Fountain",
+        "Benches",
+        "Walking Paths",
+        "Statue of Founder",
+        "Outdoor Study Areas"
+      ],
+      "accessibility": {
+        "wheelchairAccessible": true,
+        "pavedPaths": true,
+        "restrooms": false,
+        "parking": false
+      },
+      "events": [
+        "Graduation Ceremonies",
+        "Outdoor Concerts",
+        "Student Fairs",
+        "Commencement",
+        "Seasonal Festivals"
+      ],
+      "photos": [
+        "/assets/outdoor/main_quad/overview.jpg",
+        "/assets/outdoor/main_quad/fountain.jpg",
+        "/assets/outdoor/main_quad/statue.jpg"
+      ]
+    },
+    {
+      "id": "botanical_garden",
+      "name": "University Botanical Garden",
+      "shortName": "Botanical Garden",
+      "description": "Beautiful garden featuring native plants and walking trails",
+      "coordinates": {
+        "latitude": 40.7135,
+        "longitude": -74.0050
+      },
+      "area": "10 acres",
+      "features": [
+        "Native Plant Collection",
+        "Greenhouse",
+        "Walking Trails",
+        "Meditation Garden",
+        "Research Plots"
+      ],
+      "accessibility": {
+        "wheelchairAccessible": true,
+        "pavedPaths": true,
+        "restrooms": true,
+        "parking": true
+      },
+      "operatingHours": {
+        "monday": "Dawn to Dusk",
+        "tuesday": "Dawn to Dusk",
+        "wednesday": "Dawn to Dusk",
+        "thursday": "Dawn to Dusk",
+        "friday": "Dawn to Dusk",
+        "saturday": "Dawn to Dusk",
+        "sunday": "Dawn to Dusk"
+      },
+      "seasonalHighlights": {
+        "spring": "Cherry Blossoms",
+        "summer": "Rose Garden",
+        "fall": "Autumn Foliage",
+        "winter": "Evergreen Display"
+      },
+      "photos": [
+        "/assets/outdoor/botanical_garden/entrance.jpg",
+        "/assets/outdoor/botanical_garden/greenhouse.jpg",
+        "/assets/outdoor/botanical_garden/trails.jpg"
+      ]
+    }
+  ],
+  "parking": [
+    {
+      "id": "main_parking",
+      "name": "Main Parking Garage",
+      "type": "garage",
+      "coordinates": {
+        "latitude": 40.7115,
+        "longitude": -74.0070
+      },
+      "capacity": 800,
+      "levels": 4,
+      "accessibility": {
+        "wheelchairAccessible": true,
+        "elevatorAccess": true,
+        "handicapSpaces": 40
+      },
+      "rates": {
+        "hourly": "$2.00",
+        "daily": "$8.00",
+        "monthly": "$50.00",
+        "semester": "$180.00"
+      },
+      "operatingHours": "24/7",
+      "paymentMethods": [
+        "Credit Card",
+        "Mobile App",
+        "Student ID",
+        "Cash"
+      ]
+    },
+    {
+      "id": "visitor_parking",
+      "name": "Visitor Parking Lot",
+      "type": "surface",
+      "coordinates": {
+        "latitude": 40.7110,
+        "longitude": -74.0075
+      },
+      "capacity": 150,
+      "accessibility": {
+        "wheelchairAccessible": true,
+        "handicapSpaces": 8
+      },
+      "rates": {
+        "hourly": "$3.00",
+        "daily": "$12.00"
+      },
+      "operatingHours": "6:00 AM - 10:00 PM",
+      "paymentMethods": [
+        "Credit Card",
+        "Mobile App",
+        "Cash"
+      ]
+    }
+  ],
+  "transportation": {
+    "shuttle": {
+      "routes": [
+        {
+          "name": "Campus Loop",
+          "description": "Connects all major campus buildings",
+          "frequency": "Every 15 minutes",
+          "operatingHours": "7:00 AM - 10:00 PM",
+          "stops": [
+            "Administration Building",
+            "Library",
+            "Student Center",
+            "Science Building",
+            "Athletic Center",
+            "Residence Halls"
+          ]
+        }
+      ]
+    },
+    "publicTransit": {
+      "busStops": [
+        {
+          "name": "University Main Gate",
+          "routes": ["Route 42", "Route 15"],
+          "coordinates": {
+            "latitude": 40.7100,
+            "longitude": -74.0080
+          }
+        }
+      ],
+      "trainStations": [
+        {
+          "name": "University Station",
+          "line": "Metro Blue Line",
+          "distance": "0.5 miles",
+          "walkingTime": "10 minutes"
+        }
+      ]
+    },
+    "bikeSharing": {
+      "stations": [
+        {
+          "name": "Library Station",
+          "capacity": 20,
+          "coordinates": {
+            "latitude": 40.7130,
+            "longitude": -74.0058
+          }
+        },
+        {
+          "name": "Student Center Station",
+          "capacity": 15,
+          "coordinates": {
+            "latitude": 40.7125,
+            "longitude": -74.0062
+          }
+        }
+      ]
+    }
+  },
+  "emergency": {
+    "emergencyPhones": [
+      {
+        "id": "emergency_1",
+        "location": "Main Quad",
+        "coordinates": {
+          "latitude": 40.7128,
+          "longitude": -74.0059
+        }
+      },
+      {
+        "id": "emergency_2",
+        "location": "Parking Garage Level 1",
+        "coordinates": {
+          "latitude": 40.7115,
+          "longitude": -74.0070
+        }
+      }
+    ],
+    "campusSafety": {
+      "phone": "+1 (555) 911-SAFE",
+      "location": "Security Office - Administration Building",
+      "hours": "24/7"
+    },
+    "medicalServices": {
+      "healthCenter": {
+        "name": "Campus Health Center",
+        "location": "Student Center, 2nd Floor",
+        "phone": "+1 (555) 123-HEAL",
+        "hours": "8:00 AM - 5:00 PM"
+      }
+    }
+  }
+}

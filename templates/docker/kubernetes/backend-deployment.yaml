@@ -1,0 +1,160 @@
+# Backend Deployment for Campus Treasure Hunt
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: backend-deployment
+  namespace: campus-treasure-hunt
+  labels:
+    app: campus-treasure-hunt
+    component: backend
+spec:
+  replicas: 3
+  strategy:
+    type: RollingUpdate
+    rollingUpdate:
+      maxSurge: 1
+      maxUnavailable: 1
+  selector:
+    matchLabels:
+      app: campus-treasure-hunt
+      component: backend
+  template:
+    metadata:
+      labels:
+        app: campus-treasure-hunt
+        component: backend
+    spec:
+      serviceAccountName: campus-treasure-hunt-sa
+      containers:
+      - name: backend
+        image: ${BACKEND_IMAGE}:${IMAGE_TAG}
+        ports:
+        - containerPort: 5000
+          name: http
+        env:
+        - name: FLASK_ENV
+          valueFrom:
+            configMapKeyRef:
+              name: campus-treasure-hunt-config
+              key: FLASK_ENV
+        - name: ENVIRONMENT
+          valueFrom:
+            configMapKeyRef:
+              name: campus-treasure-hunt-config
+              key: ENVIRONMENT
+        - name: AWS_ENABLED
+          valueFrom:
+            configMapKeyRef:
+              name: campus-treasure-hunt-config
+              key: AWS_ENABLED
+        - name: AWS_REGION
+          valueFrom:
+            configMapKeyRef:
+              name: campus-treasure-hunt-config
+              key: AWS_REGION
+        - name: DYNAMODB_TABLE_NAME
+          valueFrom:
+            configMapKeyRef:
+              name: campus-treasure-hunt-config
+              key: DYNAMODB_TABLE_NAME
+        - name: S3_BUCKET_NAME
+          valueFrom:
+            configMapKeyRef:
+              name: campus-treasure-hunt-config
+              key: S3_BUCKET_NAME
+        - name: FRONTEND_URL
+          valueFrom:
+            configMapKeyRef:
+              name: campus-treasure-hunt-config
+              key: FRONTEND_URL
+        - name: UNIVERSITY_NAME
+          valueFrom:
+            configMapKeyRef:
+              name: campus-treasure-hunt-config
+              key: UNIVERSITY_NAME
+        - name: GAME_TITLE
+          valueFrom:
+            configMapKeyRef:
+              name: campus-treasure-hunt-config
+              key: GAME_TITLE
+        - name: LOG_LEVEL
+          valueFrom:
+            configMapKeyRef:
+              name: campus-treasure-hunt-config
+              key: LOG_LEVEL
+        - name: REDIS_URL
+          valueFrom:
+            configMapKeyRef:
+              name: campus-treasure-hunt-config
+              key: REDIS_URL
+        - name: SESSION_SECRET
+          valueFrom:
+            secretKeyRef:
+              name: campus-treasure-hunt-secrets
+              key: SESSION_SECRET
+        - name: AWS_ACCESS_KEY_ID
+          valueFrom:
+            secretKeyRef:
+              name: campus-treasure-hunt-secrets
+              key: AWS_ACCESS_KEY_ID
+              optional: true
+        - name: AWS_SECRET_ACCESS_KEY
+          valueFrom:
+            secretKeyRef:
+              name: campus-treasure-hunt-secrets
+              key: AWS_SECRET_ACCESS_KEY
+              optional: true
+        resources:
+          requests:
+            cpu: 500m
+            memory: 512Mi
+          limits:
+            cpu: 1000m
+            memory: 1Gi
+        livenessProbe:
+          httpGet:
+            path: /health
+            port: 5000
+          initialDelaySeconds: 30
+          periodSeconds: 30
+          timeoutSeconds: 5
+          failureThreshold: 3
+        readinessProbe:
+          httpGet:
+            path: /health
+            port: 5000
+          initialDelaySeconds: 10
+          periodSeconds: 10
+          timeoutSeconds: 5
+          failureThreshold: 3
+        volumeMounts:
+        - name: logs
+          mountPath: /var/log/campus-treasure-hunt
+        - name: shared-data
+          mountPath: /app/shared
+      volumes:
+      - name: logs
+        emptyDir: {}
+      - name: shared-data
+        configMap:
+          name: game-data-config
+---
+# Backend Service
+apiVersion: v1
+kind: Service
+metadata:
+  name: backend-service
+  namespace: campus-treasure-hunt
+  labels:
+    app: campus-treasure-hunt
+    component: backend
+spec:
+  selector:
+    app: campus-treasure-hunt
+    component: backend
+  ports:
+  - name: http
+    port: 5000
+    targetPort: 5000
+    protocol: TCP
+  type: ClusterIP

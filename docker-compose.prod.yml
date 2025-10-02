@@ -1,0 +1,66 @@
+version: '3.8'
+
+services:
+  backend:
+    build: ./backend
+    ports:
+      - '5000:5000'
+    environment:
+      - FLASK_ENV=production
+      - FLASK_DEBUG=False
+      - FRONTEND_URL=${FRONTEND_URL:-http://localhost:3000}
+      - SOLANA_RPC_URL=${SOLANA_RPC_URL}
+      - TOKEN_MINT_ADDRESS=${TOKEN_MINT_ADDRESS}
+      - AWS_ENABLED=${AWS_ENABLED:-false}
+      - AWS_REGION=${AWS_REGION:-eu-west-1}
+    volumes:
+      - ./backend/local_sessions:/app/local_sessions
+    command: python app.py
+    user: '1000:1000'  # Run as non-root user
+    read_only: true
+    tmpfs:
+      - /tmp
+    security_opt:
+      - no-new-privileges:true
+    restart: unless-stopped
+
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+    ports:
+      - '3000:3000'
+    depends_on:
+      - backend
+    user: '101:101'  # Run as nginx user
+    read_only: true
+    tmpfs:
+      - /var/cache/nginx
+      - /var/run
+    security_opt:
+      - no-new-privileges:true
+    restart: unless-stopped
+
+  nginx:
+    image: nginx:alpine
+    ports:
+      - '80:80'
+    volumes:
+      - ./nginx.conf:/etc/nginx/nginx.conf:ro
+    healthcheck:
+      test: ['CMD-SHELL', 'apk add --no-cache netcat-openbsd && nc -z frontend 3000']
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 30s
+    depends_on:
+      - frontend
+      - backend
+    user: '101:101'  # Run as nginx user
+    read_only: true
+    tmpfs:
+      - /var/cache/nginx
+      - /var/run
+    security_opt:
+      - no-new-privileges:true
+    restart: unless-stopped

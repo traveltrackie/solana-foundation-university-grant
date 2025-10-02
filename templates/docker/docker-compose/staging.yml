@@ -1,0 +1,178 @@
+# Staging Docker Compose Configuration
+# For staging environment with production-like settings
+
+version: '3.8'
+
+services:
+  # Backend Service
+  backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    ports:
+      - "${BACKEND_PORT:-5000}:5000"
+    environment:
+      - FLASK_ENV=production
+      - FLASK_DEBUG=false
+      - FRONTEND_URL=${FRONTEND_URL}
+      - AWS_ENABLED=${AWS_ENABLED:-true}
+      - AWS_REGION=${AWS_REGION:-us-east-1}
+      - DYNAMODB_TABLE_NAME=${DYNAMODB_TABLE_NAME}
+      - S3_BUCKET_NAME=${S3_BUCKET_NAME}
+      - CLOUDFRONT_DOMAIN=${CLOUDFRONT_DOMAIN}
+      - UNIVERSITY_NAME=${UNIVERSITY_NAME}
+      - GAME_TITLE=${GAME_TITLE}
+      - LOG_LEVEL=${LOG_LEVEL:-info}
+      - ENABLE_RATE_LIMITING=${ENABLE_RATE_LIMITING:-true}
+      - SESSION_SECRET=${SESSION_SECRET}
+    volumes:
+      - backend-logs:/var/log/campus-treasure-hunt
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:5000/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 30s
+    networks:
+      - treasure-hunt-network
+    deploy:
+      resources:
+        limits:
+          cpus: '1.0'
+          memory: 1G
+        reservations:
+          cpus: '0.5'
+          memory: 512M
+
+  # Frontend Service
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+    ports:
+      - "${FRONTEND_PORT:-3000}:80"
+    environment:
+      - NODE_ENV=production
+      - REACT_APP_API_URL=${API_URL}
+      - REACT_APP_UNIVERSITY_NAME=${UNIVERSITY_NAME}
+      - REACT_APP_GAME_TITLE=${GAME_TITLE}
+      - REACT_APP_PRIMARY_COLOR=${UNIVERSITY_PRIMARY_COLOR}
+      - REACT_APP_SECONDARY_COLOR=${UNIVERSITY_SECONDARY_COLOR}
+      - REACT_APP_CDN_BASE_URL=${CDN_BASE_URL}
+    depends_on:
+      backend:
+        condition: service_healthy
+    restart: unless-stopped
+    networks:
+      - treasure-hunt-network
+    deploy:
+      resources:
+        limits:
+          cpus: '0.5'
+          memory: 512M
+        reservations:
+          cpus: '0.25'
+          memory: 256M
+
+  # Nginx Reverse Proxy
+  nginx:
+    image: nginx:alpine
+    ports:
+      - "80:80"
+      - "443:443"
+    volumes:
+      - ./nginx/staging.conf:/etc/nginx/nginx.conf:ro
+      - ./nginx/ssl:/etc/nginx/ssl:ro
+      - nginx-logs:/var/log/nginx
+    depends_on:
+      - frontend
+      - backend
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "wget", "--quiet", "--tries=1", "--spider", "http://localhost/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+    networks:
+      - treasure-hunt-network
+    deploy:
+      resources:
+        limits:
+          cpus: '0.5'
+          memory: 256M
+
+  # Redis Cache
+  redis:
+    image: redis:7-alpine
+    ports:
+      - "6379:6379"
+    volumes:
+      - redis-data:/data
+      - ./redis/redis.conf:/usr/local/etc/redis/redis.conf:ro
+    command: redis-server /usr/local/etc/redis/redis.conf
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+    networks:
+      - treasure-hunt-network
+    deploy:
+      resources:
+        limits:
+          cpus: '0.25'
+          memory: 256M
+
+  # Log Aggregator (Optional)
+  fluentd:
+    image: fluent/fluentd:v1.16-debian-1
+    volumes:
+      - ./fluentd/fluent.conf:/fluentd/etc/fluent.conf:ro
+      - backend-logs:/var/log/campus-treasure-hunt:ro
+      - nginx-logs:/var/log/nginx:ro
+    depends_on:
+      - backend
+      - nginx
+    restart: unless-stopped
+    networks:
+      - treasure-hunt-network
+    profiles:
+      - with-logging
+
+  # Monitoring (Optional)
+  prometheus:
+    image: prom/prometheus:latest
+    ports:
+      - "9090:9090"
+    volumes:
+      - ./monitoring/prometheus.yml:/etc/prometheus/prometheus.yml:ro
+      - prometheus-data:/prometheus
+    command:
+      - '--config.file=/etc/prometheus/prometheus.yml'
+      - '--storage.tsdb.path=/prometheus'
+      - '--web.console.libraries=/etc/prometheus/console_libraries'
+      - '--web.console.templates=/etc/prometheus/consoles'
+    restart: unless-stopped
+    networks:
+      - treasure-hunt-network
+    profiles:
+      - with-monitoring
+
+volumes:
+  backend-logs:
+    driver: local
+  nginx-logs:
+    driver: local
+  redis-data:
+    driver: local
+  prometheus-data:
+    driver: local
+
+networks:
+  treasure-hunt-network:
+    driver: bridge
+    ipam:
+      config:
+        - subnet: 172.21.0.0/16

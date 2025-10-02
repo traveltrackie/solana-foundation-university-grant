@@ -1,0 +1,590 @@
+/* Touch-Optimized Interface Elements */
+
+:root {
+  /* Touch target size variables - WCAG 2.1 AA compliant */
+  --touch-target-minimum: 44px;
+  --touch-target-comfortable: 48px;
+  --touch-target-large: 52px;
+  --touch-spacing-minimum: 8px;
+  
+  /* Touch feedback timing */
+  --touch-feedback-duration: 150ms;
+  --touch-feedback-easing: cubic-bezier(0.4, 0, 0.2, 1);
+  
+  /* Gesture recognition thresholds */
+  --swipe-threshold: 50px;
+  --tap-threshold: 10px;
+  --long-press-duration: 500ms;
+}
+
+/* Base touch-optimized element styles */
+.touch-optimized {
+  min-height: var(--touch-target-comfortable);
+  min-width: var(--touch-target-comfortable);
+  touch-action: manipulation;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+  cursor: pointer;
+  position: relative;
+  overflow: hidden;
+}
+
+/* Ensure all enhanced buttons meet minimum accessibility requirements */
+.enhanced-button,
+.enhanced-touch-button {
+  min-height: 44px !important; /* Force minimum height for accessibility */
+  min-width: 44px !important;  /* Force minimum width for accessibility */
+}
+
+/* Touch target size variants */
+.touch-target-minimum {
+  min-height: var(--touch-target-minimum);
+  min-width: var(--touch-target-minimum);
+}
+
+.touch-target-comfortable {
+  min-height: var(--touch-target-comfortable);
+  min-width: var(--touch-target-comfortable);
+}
+
+.touch-target-large {
+  min-height: var(--touch-target-large);
+  min-width: var(--touch-target-large);
+}
+
+/* Touch spacing utilities */
+.touch-spacing {
+  margin: var(--touch-spacing-minimum);
+}
+
+.touch-spacing-horizontal {
+  margin-left: var(--touch-spacing-minimum);
+  margin-right: var(--touch-spacing-minimum);
+}
+
+.touch-spacing-vertical {
+  margin-top: var(--touch-spacing-minimum);
+  margin-bottom: var(--touch-spacing-minimum);
+}
+
+/* Touch feedback animations */
+.touch-feedback {
+  transition: transform var(--touch-feedback-duration) var(--touch-feedback-easing),
+              box-shadow var(--touch-feedback-duration) var(--touch-feedback-easing),
+              background-color var(--touch-feedback-duration) var(--touch-feedback-easing);
+}
+
+.touch-feedback:active {
+  transform: scale(0.95);
+}
+
+.touch-feedback--subtle:active {
+  transform: scale(0.98);
+}
+
+.touch-feedback--strong:active {
+  transform: scale(0.92);
+}
+
+/* Ripple effect for touch feedback */
+.touch-ripple {
+  position: relative;
+  overflow: hidden;
+}
+
+.touch-ripple::before {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 0;
+  height: 0;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.3);
+  transform: translate(-50%, -50%);
+  transition: width 0.3s ease, height 0.3s ease;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.touch-ripple:active::before {
+  width: 200px;
+  height: 200px;
+}
+
+/* Enhanced button touch states */
+.enhanced-touch-button {
+  position: relative;
+  border: none;
+  border-radius: var(--border-radius-medium);
+  font-weight: 600;
+  text-align: center;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--spacing-small);
+  transition: all var(--touch-feedback-duration) var(--touch-feedback-easing);
+  background: var(--color-treasure-gold);
+  color: var(--color-rich-mahogany);
+  min-height: var(--touch-target-comfortable);
+  min-width: var(--touch-target-comfortable);
+  padding: var(--spacing-medium) var(--spacing-large);
+  touch-action: manipulation;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* Specific overrides for tertiary and outline variants */
+.enhanced-button--tertiary,
+.enhanced-touch-button--tertiary,
+.enhanced-button--outline,
+.enhanced-touch-button--outline {
+  min-height: 44px !important;
+  min-width: 44px !important;
+}
+
+.enhanced-touch-button:hover:not(:disabled) {
+  transform: translateY(-2px);
+  box-shadow: var(--elevation-3);
+}
+
+.enhanced-touch-button:active:not(:disabled) {
+  transform: translateY(0) scale(0.95);
+  box-shadow: var(--elevation-1);
+}
+
+.enhanced-touch-button:focus-visible {
+  outline: 3px solid var(--color-emerald-green);
+  outline-offset: 2px;
+}
+
+.enhanced-touch-button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+  transform: none;
+}
+
+/* Touch button variants */
+.enhanced-touch-button--primary {
+  background: var(--color-treasure-gold);
+  color: var(--color-rich-mahogany);
+  border: 2px solid var(--color-weathered-bronze);
+}
+
+.enhanced-touch-button--secondary {
+  background: var(--color-adventure-orange);
+  color: var(--color-parchment-cream);
+  border: 2px solid var(--color-weathered-bronze);
+}
+
+.enhanced-touch-button--tertiary {
+  background: transparent;
+  color: var(--color-deep-ocean-blue);
+  border: 2px solid var(--color-weathered-bronze);
+}
+
+.enhanced-touch-button--success {
+  background: var(--color-emerald-green);
+  color: var(--color-parchment-cream);
+  border: 2px solid var(--color-weathered-bronze);
+}
+
+.enhanced-touch-button--danger {
+  background: var(--color-error);
+  color: var(--color-parchment-cream);
+  border: 2px solid var(--color-weathered-bronze);
+}
+
+/* Touch-optimized input fields */
+.touch-input {
+  min-height: var(--touch-target-comfortable);
+  padding: var(--spacing-medium);
+  border: 2px solid var(--color-weathered-bronze);
+  border-radius: var(--border-radius-medium);
+  font-size: 16px; /* Prevents zoom on iOS */
+  background: var(--color-parchment-cream);
+  color: var(--color-rich-mahogany);
+  touch-action: manipulation;
+  transition: border-color var(--touch-feedback-duration) var(--touch-feedback-easing),
+              box-shadow var(--touch-feedback-duration) var(--touch-feedback-easing);
+}
+
+.touch-input:focus {
+  outline: none;
+  border-color: var(--color-treasure-gold);
+  box-shadow: 0 0 0 3px rgba(var(--color-treasure-gold-rgb), 0.2);
+}
+
+/* Touch-optimized keypad */
+.touch-keypad {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--spacing-medium);
+  padding: var(--spacing-large);
+  background: var(--color-parchment-cream);
+  border-radius: var(--border-radius-large);
+  border: 2px solid var(--color-weathered-bronze);
+}
+
+.touch-keypad-button {
+  min-height: var(--touch-target-large);
+  min-width: var(--touch-target-large);
+  background: var(--color-treasure-gold);
+  color: var(--color-rich-mahogany);
+  border: 2px solid var(--color-weathered-bronze);
+  border-radius: var(--border-radius-medium);
+  font-size: 1.5rem;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  touch-action: manipulation;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+  transition: all var(--touch-feedback-duration) var(--touch-feedback-easing);
+  position: relative;
+  overflow: hidden;
+}
+
+.touch-keypad-button:hover:not(:disabled) {
+  background: var(--color-adventure-orange);
+  transform: translateY(-2px);
+  box-shadow: var(--elevation-2);
+}
+
+.touch-keypad-button:active:not(:disabled) {
+  transform: scale(0.95);
+  background: var(--color-deep-ocean-blue);
+  color: var(--color-parchment-cream);
+}
+
+.touch-keypad-button:focus-visible {
+  outline: 3px solid var(--color-emerald-green);
+  outline-offset: 2px;
+}
+
+/* Gesture indicators */
+.gesture-indicator {
+  position: absolute;
+  pointer-events: none;
+  z-index: 1000;
+  border-radius: 50%;
+  background: rgba(var(--color-treasure-gold-rgb), 0.3);
+  border: 2px solid var(--color-treasure-gold);
+  animation: gestureIndicator 0.6s ease-out forwards;
+}
+
+@keyframes gestureIndicator {
+  0% {
+    width: 10px;
+    height: 10px;
+    opacity: 1;
+  }
+  100% {
+    width: 60px;
+    height: 60px;
+    opacity: 0;
+  }
+}
+
+/* Long press indicator */
+.long-press-indicator {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 40px;
+  height: 40px;
+  border: 3px solid var(--color-emerald-green);
+  border-radius: 50%;
+  border-top-color: transparent;
+  animation: longPressIndicator var(--long-press-duration) linear;
+  pointer-events: none;
+  z-index: 10;
+}
+
+@keyframes longPressIndicator {
+  0% {
+    transform: translate(-50%, -50%) rotate(0deg);
+    opacity: 0;
+  }
+  10% {
+    opacity: 1;
+  }
+  90% {
+    opacity: 1;
+  }
+  100% {
+    transform: translate(-50%, -50%) rotate(360deg);
+    opacity: 0;
+  }
+}
+
+/* Swipe indicators */
+.swipe-indicator {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  padding: var(--spacing-medium) var(--spacing-large);
+  background: rgba(var(--color-deep-ocean-blue-rgb), 0.9);
+  color: var(--color-parchment-cream);
+  border-radius: var(--border-radius-large);
+  font-weight: 600;
+  z-index: 1000;
+  pointer-events: none;
+  animation: swipeIndicator 0.8s ease-out forwards;
+}
+
+@keyframes swipeIndicator {
+  0% {
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(0.8);
+  }
+  20% {
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(1);
+  }
+  80% {
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(0.8);
+  }
+}
+
+/* Touch-friendly card interactions */
+.touch-card {
+  background: var(--color-parchment-cream);
+  border: 2px solid var(--color-weathered-bronze);
+  border-radius: var(--border-radius-large);
+  padding: var(--spacing-large);
+  margin: var(--spacing-medium);
+  touch-action: manipulation;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+  transition: all var(--touch-feedback-duration) var(--touch-feedback-easing);
+  position: relative;
+  overflow: hidden;
+}
+
+.touch-card--interactive {
+  cursor: pointer;
+}
+
+.touch-card--interactive:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--elevation-3);
+}
+
+.touch-card--interactive:active {
+  transform: translateY(-2px) scale(0.98);
+  box-shadow: var(--elevation-2);
+}
+
+.touch-card:focus-visible {
+  outline: 3px solid var(--color-emerald-green);
+  outline-offset: 2px;
+}
+
+/* Mobile-specific optimizations */
+@media (max-width: 768px) {
+  .touch-optimized {
+    min-height: var(--touch-target-comfortable);
+  }
+  
+  .enhanced-touch-button {
+    min-height: var(--touch-target-comfortable);
+    font-size: 16px; /* Prevents zoom on iOS */
+  }
+  
+  .touch-keypad {
+    gap: var(--spacing-small);
+    padding: var(--spacing-medium);
+  }
+  
+  .touch-keypad-button {
+    min-height: var(--touch-target-comfortable);
+    min-width: var(--touch-target-comfortable);
+    font-size: 1.25rem;
+  }
+  
+  .touch-input {
+    font-size: 16px; /* Prevents zoom on iOS */
+  }
+  
+  /* Increase touch targets on small screens */
+  .touch-target-adaptive {
+    min-height: var(--touch-target-large);
+    min-width: var(--touch-target-large);
+  }
+}
+
+/* Tablet optimizations */
+@media (min-width: 769px) and (max-width: 1024px) {
+  .touch-keypad-button {
+    min-height: calc(var(--touch-target-large) + 8px);
+    min-width: calc(var(--touch-target-large) + 8px);
+    font-size: 1.75rem;
+  }
+}
+
+/* High DPI display optimizations */
+@media (-webkit-min-device-pixel-ratio: 2), (min-resolution: 192dpi) {
+  .touch-optimized {
+    /* Ensure crisp borders on high DPI displays */
+    border-width: 1px;
+  }
+  
+  .enhanced-touch-button,
+  .touch-keypad-button {
+    border-width: 1px;
+  }
+}
+
+/* Accessibility enhancements */
+@media (prefers-reduced-motion: reduce) {
+  .touch-feedback,
+  .enhanced-touch-button,
+  .touch-keypad-button,
+  .touch-card {
+    transition: none !important;
+    animation: none !important;
+  }
+  
+  .touch-feedback:active,
+  .enhanced-touch-button:active,
+  .touch-keypad-button:active {
+    transform: none !important;
+  }
+  
+  .gesture-indicator,
+  .long-press-indicator,
+  .swipe-indicator {
+    display: none !important;
+  }
+}
+
+/* High contrast mode support */
+@media (prefers-contrast: high) {
+  .enhanced-touch-button,
+  .touch-keypad-button {
+    border-width: 3px;
+    border-color: #000000;
+  }
+  
+  .enhanced-touch-button--primary {
+    background: #FFFFFF;
+    color: #000000;
+  }
+  
+  .enhanced-touch-button--secondary {
+    background: #000000;
+    color: #FFFFFF;
+  }
+  
+  .touch-input {
+    border-width: 3px;
+    border-color: #000000;
+  }
+}
+
+/* Focus management for keyboard navigation */
+.touch-optimized:focus-visible,
+.enhanced-touch-button:focus-visible,
+.touch-keypad-button:focus-visible,
+.touch-input:focus-visible,
+.touch-card:focus-visible {
+  outline: 3px solid var(--color-emerald-green);
+  outline-offset: 2px;
+  z-index: 10;
+}
+
+/* Touch feedback for different interaction types */
+.touch-feedback--success:active {
+  background-color: rgba(var(--color-emerald-green-rgb), 0.2);
+}
+
+.touch-feedback--warning:active {
+  background-color: rgba(var(--color-adventure-orange-rgb), 0.2);
+}
+
+.touch-feedback--error:active {
+  background-color: rgba(var(--color-error-rgb), 0.2);
+}
+
+/* Haptic feedback visual indicators */
+.haptic-light::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(var(--color-treasure-gold-rgb), 0.1);
+  opacity: 0;
+  animation: hapticFeedback 0.15s ease-out;
+  pointer-events: none;
+}
+
+.haptic-medium::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(var(--color-adventure-orange-rgb), 0.2);
+  opacity: 0;
+  animation: hapticFeedback 0.25s ease-out;
+  pointer-events: none;
+}
+
+.haptic-heavy::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(var(--color-deep-ocean-blue-rgb), 0.3);
+  opacity: 0;
+  animation: hapticFeedback 0.35s ease-out;
+  pointer-events: none;
+}
+
+@keyframes hapticFeedback {
+  0% {
+    opacity: 0;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.05);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(1);
+  }
+}
+
+/* Print styles */
+@media print {
+  .touch-optimized,
+  .enhanced-touch-button,
+  .touch-keypad-button,
+  .touch-card {
+    transform: none !important;
+    box-shadow: none !important;
+    animation: none !important;
+    transition: none !important;
+  }
+  
+  .gesture-indicator,
+  .long-press-indicator,
+  .swipe-indicator {
+    display: none !important;
+  }
+}

@@ -1,0 +1,305 @@
+/* Treasure Hunt Advanced Animations and Effects */
+
+/* Loading animations with treasure theme */
+.treasure-loading {
+  display: inline-block;
+  position: relative;
+  width: 80px;
+  height: 80px;
+}
+
+.treasure-loading div {
+  position: absolute;
+  top: 33px;
+  width: 13px;
+  height: 13px;
+  border-radius: 50%;
+  background: var(--color-primary);
+  animation-timing-function: cubic-bezier(0, 1, 1, 0);
+}
+
+.treasure-loading div:nth-child(1) {
+  left: 8px;
+  animation: treasureLoading1 0.6s infinite;
+}
+
+.treasure-loading div:nth-child(2) {
+  left: 8px;
+  animation: treasureLoading2 0.6s infinite;
+}
+
+.treasure-loading div:nth-child(3) {
+  left: 32px;
+  animation: treasureLoading2 0.6s infinite;
+}
+
+.treasure-loading div:nth-child(4) {
+  left: 56px;
+  animation: treasureLoading3 0.6s infinite;
+}
+
+@keyframes treasureLoading1 {
+  0% { transform: scale(0); }
+  100% { transform: scale(1); }
+}
+
+@keyframes treasureLoading3 {
+  0% { transform: scale(1); }
+  100% { transform: scale(0); }
+}
+
+@keyframes treasureLoading2 {
+  0% { transform: translate(0, 0); }
+  100% { transform: translate(24px, 0); }
+}
+
+/* Treasure chest opening animation */
+.treasure-chest-open {
+  animation: treasureChestOpen 1s ease-out forwards;
+}
+
+@keyframes treasureChestOpen {
+  0% {
+    transform: scale(1) rotateY(0deg);
+    filter: brightness(1);
+  }
+  50% {
+    transform: scale(1.1) rotateY(10deg);
+    filter: brightness(1.2);
+  }
+  100% {
+    transform: scale(1.05) rotateY(0deg);
+    filter: brightness(1.1);
+  }
+}
+
+/* Coin flip animation for tokens */
+.coin-flip {
+  animation: coinFlip 0.8s ease-in-out;
+}
+
+@keyframes coinFlip {
+  0% { transform: rotateY(0deg) scale(1); }
+  25% { transform: rotateY(90deg) scale(1.1); }
+  50% { transform: rotateY(180deg) scale(1.2); }
+  75% { transform: rotateY(270deg) scale(1.1); }
+  100% { transform: rotateY(360deg) scale(1); }
+}
+
+/* Map unfold animation */
+.map-unfold {
+  animation: mapUnfold 0.8s cubic-bezier(0.25, 0.46, 0.45, 0.94) forwards;
+  transform-origin: center center;
+}
+
+@keyframes mapUnfold {
+  0% {
+    transform: scale(0.1) rotate(-5deg);
+    opacity: 0;
+  }
+  50% {
+    transform: scale(0.8) rotate(2deg);
+    opacity: 0.8;
+  }
+  100% {
+    transform: scale(1) rotate(0deg);
+    opacity: 1;
+  }
+}
+
+/* Compass needle animation */
+.compass-needle {
+  animation: compassNeedle 4s ease-in-out infinite;
+  transform-origin: center center;
+}
+
+@keyframes compassNeedle {
+  0%, 100% { transform: rotate(0deg); }
+  25% { transform: rotate(15deg); }
+  50% { transform: rotate(-10deg); }
+  75% { transform: rotate(8deg); }
+}
+
+/* Treasure discovery burst */
+.treasure-burst {
+  position: relative;
+  animation: treasureBurst 0.6s ease-out;
+}
+
+@keyframes treasureBurst {
+  0% {
+    transform: scale(0.8);
+    box-shadow: 0 0 0 0 rgba(var(--color-primary-rgb), 0.7);
+  }
+  50% {
+    transform: scale(1.1);
+    box-shadow: 0 0 0 20px rgba(var(--color-primary-rgb), 0.3);
+  }
+  100% {
+    transform: scale(1);
+    box-shadow: 0 0 0 40px rgba(var(--color-primary-rgb), 0);
+  }
+}
+
+/* Adventure path drawing animation */
+.adventure-path {
+  stroke-dasharray: 1000;
+  stroke-dashoffset: 1000;
+  animation: drawPath 3s ease-in-out forwards;
+}
+
+@keyframes drawPath {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+/* Floating treasure particles */
+.floating-treasure {
+  animation: floatingTreasure 6s ease-in-out infinite;
+}
+
+@keyframes floatingTreasure {
+  0%, 100% {
+    transform: translateY(0px) rotate(0deg);
+  }
+  25% {
+    transform: translateY(-10px) rotate(5deg);
+  }
+  50% {
+    transform: translateY(-5px) rotate(-3deg);
+  }
+  75% {
+    transform: translateY(-15px) rotate(7deg);
+  }
+}
+
+/* Parchment scroll effect */
+.parchment-scroll {
+  animation: parchmentScroll 1s ease-out forwards;
+  transform-origin: top center;
+}
+
+@keyframes parchmentScroll {
+  0% {
+    transform: scaleY(0) rotateX(90deg);
+    opacity: 0;
+  }
+  50% {
+    transform: scaleY(0.5) rotateX(45deg);
+    opacity: 0.7;
+  }
+  100% {
+    transform: scaleY(1) rotateX(0deg);
+    opacity: 1;
+  }
+}
+
+/* Treasure glow pulse */
+.treasure-glow-pulse {
+  animation: treasureGlowPulse 2s ease-in-out infinite alternate;
+}
+
+@keyframes treasureGlowPulse {
+  0% {
+    box-shadow: 0 0 5px rgba(var(--color-primary-rgb), 0.3);
+    filter: brightness(1);
+  }
+  100% {
+    box-shadow: 0 0 25px rgba(var(--color-primary-rgb), 0.8);
+    filter: brightness(1.2);
+  }
+}
+
+/* Adventure button press effect */
+.adventure-press {
+  transition: all 0.1s ease;
+}
+
+.adventure-press:active {
+  transform: scale(0.95) translateY(2px);
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+}
+
+/* Treasure hunt success celebration */
+.success-celebration {
+  animation: successCelebration 1.2s ease-out;
+}
+
+@keyframes successCelebration {
+  0% {
+    transform: scale(1);
+    filter: hue-rotate(0deg);
+  }
+  25% {
+    transform: scale(1.1);
+    filter: hue-rotate(90deg);
+  }
+  50% {
+    transform: scale(1.05);
+    filter: hue-rotate(180deg);
+  }
+  75% {
+    transform: scale(1.08);
+    filter: hue-rotate(270deg);
+  }
+  100% {
+    transform: scale(1);
+    filter: hue-rotate(360deg);
+  }
+}
+
+/* Accessibility and performance considerations */
+@media (prefers-reduced-motion: reduce) {
+  .treasure-loading div,
+  .treasure-chest-open,
+  .coin-flip,
+  .map-unfold,
+  .compass-needle,
+  .treasure-burst,
+  .adventure-path,
+  .floating-treasure,
+  .parchment-scroll,
+  .treasure-glow-pulse,
+  .success-celebration {
+    animation: none !important;
+  }
+  
+  .adventure-press:active {
+    transform: none !important;
+  }
+}
+
+/* High contrast mode adjustments */
+@media (prefers-contrast: high) {
+  .treasure-loading div {
+    background: black !important;
+  }
+  
+  .treasure-glow-pulse {
+    box-shadow: 0 0 5px black !important;
+  }
+  
+  .treasure-burst {
+    box-shadow: 0 0 0 0 black !important;
+  }
+}
+
+/* Print styles */
+@media print {
+  .treasure-loading,
+  .treasure-chest-open,
+  .coin-flip,
+  .map-unfold,
+  .compass-needle,
+  .treasure-burst,
+  .adventure-path,
+  .floating-treasure,
+  .parchment-scroll,
+  .treasure-glow-pulse,
+  .success-celebration {
+    animation: none !important;
+    filter: none !important;
+    box-shadow: none !important;
+  }
+}

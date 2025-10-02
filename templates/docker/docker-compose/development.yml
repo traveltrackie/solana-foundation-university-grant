@@ -1,0 +1,116 @@
+# Development Docker Compose Configuration
+# For local development with hot reload and debugging capabilities
+
+version: '3.8'
+
+services:
+  # Backend Service
+  backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile.dev
+    ports:
+      - "${BACKEND_PORT:-5000}:5000"
+    environment:
+      - FLASK_ENV=development
+      - FLASK_DEBUG=true
+      - FRONTEND_URL=${FRONTEND_URL:-http://localhost:3000}
+      - AWS_ENABLED=${AWS_ENABLED:-false}
+      - AWS_REGION=${AWS_REGION:-us-east-1}
+      - DYNAMODB_TABLE_NAME=${DYNAMODB_TABLE_NAME:-campus-treasure-hunt-dev}
+      - S3_BUCKET_NAME=${S3_BUCKET_NAME:-campus-treasure-hunt-dev}
+      - UNIVERSITY_NAME=${UNIVERSITY_NAME:-Your University}
+      - GAME_TITLE=${GAME_TITLE:-Campus Treasure Hunt}
+      - LOG_LEVEL=${LOG_LEVEL:-debug}
+    volumes:
+      - ./backend:/app
+      - ./backend/local_sessions:/app/local_sessions
+      - ./shared:/app/shared
+    command: python app.py
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:5000/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 10s
+    networks:
+      - treasure-hunt-network
+
+  # Frontend Service
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile.dev
+    ports:
+      - "${FRONTEND_PORT:-3000}:3000"
+    environment:
+      - NODE_ENV=development
+      - REACT_APP_API_URL=${API_URL:-http://localhost:5000/api}
+      - REACT_APP_UNIVERSITY_NAME=${UNIVERSITY_NAME:-Your University}
+      - REACT_APP_GAME_TITLE=${GAME_TITLE:-Campus Treasure Hunt}
+      - REACT_APP_PRIMARY_COLOR=${UNIVERSITY_PRIMARY_COLOR:-#003366}
+      - REACT_APP_SECONDARY_COLOR=${UNIVERSITY_SECONDARY_COLOR:-#FF6600}
+      - CHOKIDAR_USEPOLLING=true
+      - WATCHPACK_POLLING=true
+    volumes:
+      - ./frontend:/app
+      - /app/node_modules
+      - ./shared:/app/shared
+    depends_on:
+      backend:
+        condition: service_healthy
+    stdin_open: true
+    tty: true
+    networks:
+      - treasure-hunt-network
+
+  # Development Database (Optional - for testing DynamoDB locally)
+  dynamodb-local:
+    image: amazon/dynamodb-local:latest
+    ports:
+      - "8000:8000"
+    command: ["-jar", "DynamoDBLocal.jar", "-sharedDb", "-dbPath", "./data"]
+    volumes:
+      - dynamodb-data:/home/dynamodblocal/data
+    networks:
+      - treasure-hunt-network
+    profiles:
+      - with-dynamodb
+
+  # Redis Cache (Optional - for development caching)
+  redis:
+    image: redis:7-alpine
+    ports:
+      - "6379:6379"
+    volumes:
+      - redis-data:/data
+    networks:
+      - treasure-hunt-network
+    profiles:
+      - with-cache
+
+  # Development Tools Container
+  dev-tools:
+    image: node:18-alpine
+    working_dir: /workspace
+    volumes:
+      - .:/workspace
+      - /workspace/node_modules
+    command: tail -f /dev/null
+    networks:
+      - treasure-hunt-network
+    profiles:
+      - dev-tools
+
+volumes:
+  dynamodb-data:
+    driver: local
+  redis-data:
+    driver: local
+
+networks:
+  treasure-hunt-network:
+    driver: bridge
+    ipam:
+      config:
+        - subnet: 172.20.0.0/16

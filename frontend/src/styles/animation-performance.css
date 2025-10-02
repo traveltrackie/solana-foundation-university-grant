@@ -1,0 +1,374 @@
+/**
+ * Animation Performance Optimization Styles
+ * 
+ * Hardware-accelerated animations with performance modes and reduced motion support
+ */
+
+/* CSS Custom Properties for Animation Control */
+:root {
+  /* Base animation settings */
+  --animation-duration-base: 300ms;
+  --animation-easing-base: cubic-bezier(0.4, 0, 0.2, 1);
+  --animation-duration-multiplier: 1;
+  --animation-complexity: high;
+  --respect-reduced-motion: 0;
+  
+  /* Performance mode settings */
+  --animation-performance: balanced;
+  
+  /* Hardware acceleration */
+  --hw-acceleration: translateZ(0);
+  
+  /* Timing functions optimized for performance */
+  --ease-out-quart: cubic-bezier(0.25, 1, 0.5, 1);
+  --ease-in-out-quart: cubic-bezier(0.76, 0, 0.24, 1);
+  --ease-out-expo: cubic-bezier(0.19, 1, 0.22, 1);
+  --ease-spring: cubic-bezier(0.68, -0.55, 0.265, 1.55);
+}
+
+/* Performance Mode Adjustments */
+.performance-high {
+  --animation-duration-multiplier: 1;
+  --animation-complexity: high;
+}
+
+.performance-balanced {
+  --animation-duration-multiplier: 0.8;
+  --animation-complexity: medium;
+}
+
+.performance-low {
+  --animation-duration-multiplier: 0.5;
+  --animation-complexity: low;
+}
+
+/* Reduced Motion Support */
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --animation-duration-multiplier: 0.01;
+    --respect-reduced-motion: 1;
+  }
+  
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+.reduced-motion * {
+  animation: none !important;
+  transition: none !important;
+}
+
+/* Hardware-Accelerated Base Classes */
+.hw-accelerated {
+  transform: var(--hw-acceleration);
+  will-change: transform, opacity;
+  backface-visibility: hidden;
+  perspective: 1000px;
+}
+
+.hw-accelerated-auto {
+  will-change: auto;
+}
+
+/* Optimized Animation Classes */
+.animate-fade-in {
+  animation: fadeIn calc(var(--animation-duration-base) * var(--animation-duration-multiplier)) var(--animation-easing-base);
+  transform: var(--hw-acceleration);
+}
+
+.animate-fade-out {
+  animation: fadeOut calc(var(--animation-duration-base) * var(--animation-duration-multiplier)) var(--animation-easing-base);
+  transform: var(--hw-acceleration);
+}
+
+.animate-slide-up {
+  animation: slideUp calc(var(--animation-duration-base) * var(--animation-duration-multiplier)) var(--ease-out-quart);
+  transform: var(--hw-acceleration);
+}
+
+.animate-slide-down {
+  animation: slideDown calc(var(--animation-duration-base) * var(--animation-duration-multiplier)) var(--ease-out-quart);
+  transform: var(--hw-acceleration);
+}
+
+.animate-scale-in {
+  animation: scaleIn calc(var(--animation-duration-base) * var(--animation-duration-multiplier)) var(--ease-out-expo);
+  transform: var(--hw-acceleration);
+}
+
+.animate-bounce-in {
+  animation: bounceIn calc(var(--animation-duration-base) * var(--animation-duration-multiplier) * 1.5) var(--ease-spring);
+  transform: var(--hw-acceleration);
+}
+
+/* Performance-Optimized Keyframes */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: var(--hw-acceleration);
+  }
+  to {
+    opacity: 1;
+    transform: var(--hw-acceleration);
+  }
+}
+
+@keyframes fadeOut {
+  from {
+    opacity: 1;
+    transform: var(--hw-acceleration);
+  }
+  to {
+    opacity: 0;
+    transform: var(--hw-acceleration);
+  }
+}
+
+@keyframes slideUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px) var(--hw-acceleration);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) var(--hw-acceleration);
+  }
+}
+
+@keyframes slideDown {
+  from {
+    opacity: 0;
+    transform: translateY(-20px) var(--hw-acceleration);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) var(--hw-acceleration);
+  }
+}
+
+@keyframes scaleIn {
+  from {
+    opacity: 0;
+    transform: scale(0.9) var(--hw-acceleration);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1) var(--hw-acceleration);
+  }
+}
+
+@keyframes bounceIn {
+  0% {
+    opacity: 0;
+    transform: scale(0.3) var(--hw-acceleration);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.05) var(--hw-acceleration);
+  }
+  70% {
+    transform: scale(0.9) var(--hw-acceleration);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1) var(--hw-acceleration);
+  }
+}
+
+/* Treasure Hunt Specific Animations */
+@keyframes treasureGlow {
+  0%, 100% {
+    box-shadow: 0 0 5px rgba(255, 215, 0, 0.5);
+    transform: var(--hw-acceleration);
+  }
+  50% {
+    box-shadow: 0 0 20px rgba(255, 215, 0, 0.8);
+    transform: var(--hw-acceleration);
+  }
+}
+
+@keyframes coinSpin {
+  from {
+    transform: rotateY(0deg) var(--hw-acceleration);
+  }
+  to {
+    transform: rotateY(360deg) var(--hw-acceleration);
+  }
+}
+
+@keyframes pulseGold {
+  0%, 100% {
+    transform: scale(1) var(--hw-acceleration);
+    background-color: #FFD700;
+  }
+  50% {
+    transform: scale(1.05) var(--hw-acceleration);
+    background-color: #FFA500;
+  }
+}
+
+/* Performance-Aware Animation Classes */
+.animate-treasure-glow {
+  animation: treasureGlow calc(var(--animation-duration-base) * var(--animation-duration-multiplier) * 2) ease-in-out infinite;
+}
+
+.animate-coin-spin {
+  animation: coinSpin calc(var(--animation-duration-base) * var(--animation-duration-multiplier) * 2) linear infinite;
+}
+
+.animate-pulse-gold {
+  animation: pulseGold calc(var(--animation-duration-base) * var(--animation-duration-multiplier) * 1.5) ease-in-out infinite;
+}
+
+/* Complexity-Based Animations */
+.performance-high .complex-animation {
+  animation-duration: calc(var(--animation-duration-base) * var(--animation-duration-multiplier));
+}
+
+.performance-balanced .complex-animation {
+  animation-duration: calc(var(--animation-duration-base) * var(--animation-duration-multiplier) * 0.8);
+}
+
+.performance-low .complex-animation {
+  animation-duration: calc(var(--animation-duration-base) * var(--animation-duration-multiplier) * 0.5);
+}
+
+/* Disable complex animations on low performance */
+.performance-low .complex-animation {
+  animation: none !important;
+}
+
+.performance-low .animate-treasure-glow,
+.performance-low .animate-coin-spin {
+  animation: none !important;
+}
+
+/* Transition Optimizations */
+.optimized-transition {
+  transition: transform calc(var(--animation-duration-base) * var(--animation-duration-multiplier) * 0.5) var(--animation-easing-base),
+              opacity calc(var(--animation-duration-base) * var(--animation-duration-multiplier) * 0.5) var(--animation-easing-base);
+  will-change: transform, opacity;
+}
+
+.optimized-transition:hover {
+  transform: translateY(-2px) var(--hw-acceleration);
+}
+
+/* Loading Animations */
+@keyframes spin {
+  from {
+    transform: rotate(0deg) var(--hw-acceleration);
+  }
+  to {
+    transform: rotate(360deg) var(--hw-acceleration);
+  }
+}
+
+.loading-spinner {
+  animation: spin calc(var(--animation-duration-base) * var(--animation-duration-multiplier) * 3.33) linear infinite;
+  transform: var(--hw-acceleration);
+}
+
+/* Stagger Animation Support */
+.stagger-animation > * {
+  animation-delay: calc(var(--stagger-delay, 0.1s) * var(--stagger-index, 0));
+}
+
+/* Touch Feedback Animations */
+.touch-feedback {
+  transition: transform calc(var(--animation-duration-base) * var(--animation-duration-multiplier) * 0.3) var(--animation-easing-base);
+  will-change: transform;
+}
+
+.touch-feedback:active {
+  transform: scale(0.95) var(--hw-acceleration);
+}
+
+/* Parallax Optimization */
+.parallax-element {
+  transform: var(--hw-acceleration);
+  will-change: transform;
+}
+
+/* Animation Performance Utilities */
+.will-change-transform {
+  will-change: transform;
+}
+
+.will-change-opacity {
+  will-change: opacity;
+}
+
+.will-change-auto {
+  will-change: auto;
+}
+
+.backface-hidden {
+  backface-visibility: hidden;
+}
+
+.perspective-1000 {
+  perspective: 1000px;
+}
+
+/* Debug Performance Indicators */
+.performance-debug {
+  position: fixed;
+  top: 10px;
+  right: 10px;
+  background: rgba(0, 0, 0, 0.8);
+  color: white;
+  padding: 8px;
+  border-radius: 4px;
+  font-size: 12px;
+  z-index: 9999;
+  pointer-events: none;
+}
+
+.performance-debug.low-performance {
+  background: rgba(255, 0, 0, 0.8);
+}
+
+.performance-debug.high-performance {
+  background: rgba(0, 255, 0, 0.8);
+}
+
+/* Responsive Animation Adjustments */
+@media (max-width: 768px) {
+  :root {
+    --animation-duration-multiplier: 0.8;
+  }
+}
+
+@media (max-width: 480px) {
+  :root {
+    --animation-duration-multiplier: 0.6;
+  }
+}
+
+/* Battery-Aware Animations */
+@media (prefers-reduced-motion: no-preference) {
+  .battery-aware {
+    animation-play-state: running;
+  }
+}
+
+.low-battery .battery-aware {
+  animation-play-state: paused;
+}
+
+/* Print Styles - Disable Animations */
+@media print {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}

@@ -1,0 +1,87 @@
+# ConfigMap for Campus Treasure Hunt Application
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: campus-treasure-hunt-config
+  namespace: campus-treasure-hunt
+  labels:
+    app: campus-treasure-hunt
+    component: config
+data:
+  # Application Configuration
+  FLASK_ENV: "${FLASK_ENV}"
+  NODE_ENV: "${NODE_ENV}"
+  ENVIRONMENT: "${ENVIRONMENT}"
+  
+  # University Configuration
+  UNIVERSITY_NAME: "${UNIVERSITY_NAME}"
+  UNIVERSITY_SHORT_NAME: "${UNIVERSITY_SHORT_NAME}"
+  CAMPUS_NAME: "${CAMPUS_NAME}"
+  UNIVERSITY_PRIMARY_COLOR: "${UNIVERSITY_PRIMARY_COLOR}"
+  UNIVERSITY_SECONDARY_COLOR: "${UNIVERSITY_SECONDARY_COLOR}"
+  
+  # Game Configuration
+  GAME_TITLE: "${GAME_TITLE}"
+  GAME_DESCRIPTION: "${GAME_DESCRIPTION}"
+  CHARACTER_NAME: "${CHARACTER_NAME}"
+  MAX_PARTICIPANTS_PER_GROUP: "${MAX_PARTICIPANTS_PER_GROUP}"
+  GAME_DURATION_MINUTES: "${GAME_DURATION_MINUTES}"
+  
+  # AWS Configuration
+  AWS_ENABLED: "${AWS_ENABLED}"
+  AWS_REGION: "${AWS_REGION}"
+  DYNAMODB_TABLE_NAME: "${DYNAMODB_TABLE_NAME}"
+  S3_BUCKET_NAME: "${S3_BUCKET_NAME}"
+  CLOUDFRONT_DOMAIN: "${CLOUDFRONT_DOMAIN}"
+  
+  # URLs
+  FRONTEND_URL: "${FRONTEND_URL}"
+  BACKEND_URL: "${BACKEND_URL}"
+  API_URL: "${API_URL}"
+  
+  # Contact Information
+  SUPPORT_EMAIL: "${SUPPORT_EMAIL}"
+  ADMIN_EMAIL: "${ADMIN_EMAIL}"
+  TECHNICAL_CONTACT: "${TECHNICAL_CONTACT}"
+  
+  # Performance Configuration
+  ENABLE_RATE_LIMITING: "${ENABLE_RATE_LIMITING}"
+  API_RATE_LIMIT_REQUESTS: "${API_RATE_LIMIT_REQUESTS}"
+  API_RATE_LIMIT_WINDOW_MS: "${API_RATE_LIMIT_WINDOW_MS}"
+  
+  # Logging Configuration
+  LOG_LEVEL: "${LOG_LEVEL}"
+  ENABLE_REQUEST_LOGGING: "${ENABLE_REQUEST_LOGGING}"
+  
+  # Monitoring Configuration
+  ENABLE_PERFORMANCE_MONITORING: "${ENABLE_PERFORMANCE_MONITORING}"
+  ENABLE_ERROR_TRACKING: "${ENABLE_ERROR_TRACKING}"
+  
+  # Redis Configuration
+  REDIS_URL: "redis://redis-service:6379"
+  
+  # Health Check Configuration
+  HEALTH_CHECK_PATH: "/health"
+  HEALTH_CHECK_INTERVAL: "30"
+---
+# Secret for sensitive configuration
+apiVersion: v1
+kind: Secret
+metadata:
+  name: campus-treasure-hunt-secrets
+  namespace: campus-treasure-hunt
+  labels:
+    app: campus-treasure-hunt
+    component: secrets
+type: Opaque
+stringData:
+  SESSION_SECRET: "${SESSION_SECRET}"
+  GRAFANA_ADMIN_PASSWORD: "${GRAFANA_ADMIN_PASSWORD}"
+  # AWS credentials (if not using IAM roles)
+  AWS_ACCESS_KEY_ID: "${AWS_ACCESS_KEY_ID}"
+  AWS_SECRET_ACCESS_KEY: "${AWS_SECRET_ACCESS_KEY}"
+  # Blockchain configuration (if enabled)
+  SOLANA_RPC_URL: "${SOLANA_RPC_URL}"
+  TOKEN_MINT_ADDRESS: "${TOKEN_MINT_ADDRESS}"
+  SENDER_PRIVATE_KEY: "${SENDER_PRIVATE_KEY}"
+  RECEIVER_WALLET_ADDRESS: "${RECEIVER_WALLET_ADDRESS}"

@@ -1,0 +1,642 @@
+/* Design System Foundation - Typography and Color System */
+
+:root {
+  /* Enhanced Typography Hierarchy System */
+  
+  /* Primary Headlines - Bold 28-32px, Deep Ocean Blue */
+  --typography-primary-headline-size: clamp(1.75rem, 4vw, 2rem); /* 28px - 32px */
+  --typography-primary-headline-weight: 700;
+  --typography-primary-headline-color: var(--color-tertiary); /* Deep Ocean Blue */
+  --typography-primary-headline-line-height: 1.2;
+  --typography-primary-headline-letter-spacing: -0.02em;
+  
+  /* Secondary Headlines - Semi-bold 22-24px, Adventure Orange */
+  --typography-secondary-headline-size: clamp(1.375rem, 3vw, 1.5rem); /* 22px - 24px */
+  --typography-secondary-headline-weight: 600;
+  --typography-secondary-headline-color: var(--color-secondary); /* Adventure Orange */
+  --typography-secondary-headline-line-height: 1.3;
+  --typography-secondary-headline-letter-spacing: -0.01em;
+  
+  /* Body Text - Regular 16-18px, Rich Mahogany */
+  --typography-body-size: clamp(1rem, 2vw, 1.125rem); /* 16px - 18px */
+  --typography-body-weight: 400;
+  --typography-body-color: var(--color-surface); /* Rich Mahogany */
+  --typography-body-line-height: 1.6;
+  --typography-body-letter-spacing: 0;
+  
+  /* Call-to-Action Text - Bold 18-20px, high contrast */
+  --typography-cta-size: clamp(1.125rem, 2.5vw, 1.25rem); /* 18px - 20px */
+  --typography-cta-weight: 700;
+  --typography-cta-color: var(--color-surface); /* Rich Mahogany for high contrast */
+  --typography-cta-line-height: 1.4;
+  --typography-cta-letter-spacing: 0.01em;
+  
+  /* Supporting Text - Regular 14-16px, Weathered Bronze */
+  --typography-supporting-size: clamp(0.875rem, 1.5vw, 1rem); /* 14px - 16px */
+  --typography-supporting-weight: 400;
+  --typography-supporting-color: var(--color-supporting); /* Weathered Bronze */
+  --typography-supporting-line-height: 1.5;
+  --typography-supporting-letter-spacing: 0;
+
+  /* Enhanced Color Token System with Adventure Theme */
+  
+  /* Primary Adventure Colors */
+  --color-treasure-gold: #FFD700;
+  --color-adventure-orange: #FF6B35;
+  --color-deep-ocean-blue: #1E3A8A;
+  --color-weathered-bronze: #CD7F32;
+  --color-parchment-cream: #F5F5DC;
+  --color-emerald-green: #50C878;
+  --color-rich-mahogany: #C04000;
+  
+  /* RGB versions for opacity usage */
+  --color-treasure-gold-rgb: 255, 215, 0;
+  --color-adventure-orange-rgb: 255, 107, 53;
+  --color-deep-ocean-blue-rgb: 30, 58, 138;
+  --color-weathered-bronze-rgb: 205, 127, 50;
+  --color-parchment-cream-rgb: 245, 245, 220;
+  --color-emerald-green-rgb: 80, 200, 120;
+  --color-rich-mahogany-rgb: 192, 64, 0;
+  
+  /* Accessibility-compliant contrast ratios */
+  --color-text-primary: var(--color-rich-mahogany); /* 4.5:1 on parchment cream */
+  --color-text-secondary: var(--color-weathered-bronze); /* 4.5:1 on parchment cream */
+  --color-text-accent: var(--color-deep-ocean-blue); /* 7:1 on parchment cream */
+  --color-text-inverse: var(--color-parchment-cream); /* For dark backgrounds */
+  
+  /* Enhanced Spacing System with 8px Base Unit */
+  --spacing-base: 0.5rem; /* 8px base unit */
+  --spacing-small: calc(var(--spacing-base) * 1); /* 8px */
+  --spacing-medium: calc(var(--spacing-base) * 2); /* 16px */
+  --spacing-large: calc(var(--spacing-base) * 3); /* 24px */
+  --spacing-extra-large: calc(var(--spacing-base) * 4); /* 32px */
+  --spacing-huge: calc(var(--spacing-base) * 5); /* 40px */
+  --spacing-massive: calc(var(--spacing-base) * 6); /* 48px */
+  
+  /* Responsive spacing multipliers */
+  --spacing-multiplier-mobile: 0.875; /* 87.5% on mobile */
+  --spacing-multiplier-tablet: 1; /* 100% on tablet */
+  --spacing-multiplier-desktop: 1.125; /* 112.5% on desktop */
+}
+
+/* Typography Classes */
+
+.typography-primary-headline {
+  font-size: var(--typography-primary-headline-size);
+  font-weight: var(--typography-primary-headline-weight);
+  color: var(--typography-primary-headline-color);
+  line-height: var(--typography-primary-headline-line-height);
+  letter-spacing: var(--typography-primary-headline-letter-spacing);
+  font-family: var(--font-family-primary-heading);
+  margin-bottom: var(--spacing-medium);
+}
+
+.typography-secondary-headline {
+  font-size: var(--typography-secondary-headline-size);
+  font-weight: var(--typography-secondary-headline-weight);
+  color: var(--typography-secondary-headline-color);
+  line-height: var(--typography-secondary-headline-line-height);
+  letter-spacing: var(--typography-secondary-headline-letter-spacing);
+  font-family: var(--font-family-secondary-heading);
+  margin-bottom: var(--spacing-medium);
+}
+
+.typography-body {
+  font-size: var(--typography-body-size);
+  font-weight: var(--typography-body-weight);
+  color: var(--typography-body-color);
+  line-height: var(--typography-body-line-height);
+  letter-spacing: var(--typography-body-letter-spacing);
+  font-family: var(--font-family-body);
+  margin-bottom: var(--spacing-medium);
+}
+
+.typography-cta {
+  font-size: var(--typography-cta-size);
+  font-weight: var(--typography-cta-weight);
+  color: var(--typography-cta-color);
+  line-height: var(--typography-cta-line-height);
+  letter-spacing: var(--typography-cta-letter-spacing);
+  font-family: var(--font-family-secondary-heading);
+}
+
+.typography-supporting {
+  font-size: var(--typography-supporting-size);
+  font-weight: var(--typography-supporting-weight);
+  color: var(--typography-supporting-color);
+  line-height: var(--typography-supporting-line-height);
+  letter-spacing: var(--typography-supporting-letter-spacing);
+  font-family: var(--font-family-body);
+}
+
+/* Responsive Typography Scaling */
+@media (max-width: 768px) {
+  :root {
+    --typography-primary-headline-size: clamp(1.5rem, 5vw, 1.75rem); /* 24px - 28px on mobile */
+    --typography-secondary-headline-size: clamp(1.25rem, 4vw, 1.375rem); /* 20px - 22px on mobile */
+    --typography-body-size: clamp(0.875rem, 3vw, 1rem); /* 14px - 16px on mobile */
+    --typography-cta-size: clamp(1rem, 3.5vw, 1.125rem); /* 16px - 18px on mobile */
+    --typography-supporting-size: clamp(0.75rem, 2.5vw, 0.875rem); /* 12px - 14px on mobile */
+  }
+}
+
+@media (min-width: 1200px) {
+  :root {
+    --typography-primary-headline-size: 2rem; /* 32px on large screens */
+    --typography-secondary-headline-size: 1.5rem; /* 24px on large screens */
+    --typography-body-size: 1.125rem; /* 18px on large screens */
+    --typography-cta-size: 1.25rem; /* 20px on large screens */
+    --typography-supporting-size: 1rem; /* 16px on large screens */
+  }
+}
+
+/* Color Utility Classes */
+
+.color-treasure-gold { color: var(--color-treasure-gold); }
+.color-adventure-orange { color: var(--color-adventure-orange); }
+.color-deep-ocean-blue { color: var(--color-deep-ocean-blue); }
+.color-weathered-bronze { color: var(--color-weathered-bronze); }
+.color-parchment-cream { color: var(--color-parchment-cream); }
+.color-emerald-green { color: var(--color-emerald-green); }
+.color-rich-mahogany { color: var(--color-rich-mahogany); }
+
+.bg-treasure-gold { background-color: var(--color-treasure-gold); }
+.bg-adventure-orange { background-color: var(--color-adventure-orange); }
+.bg-deep-ocean-blue { background-color: var(--color-deep-ocean-blue); }
+.bg-weathered-bronze { background-color: var(--color-weathered-bronze); }
+.bg-parchment-cream { background-color: var(--color-parchment-cream); }
+.bg-emerald-green { background-color: var(--color-emerald-green); }
+.bg-rich-mahogany { background-color: var(--color-rich-mahogany); }
+
+/* Spacing Utility Classes */
+
+.spacing-small { margin: var(--spacing-small); }
+.spacing-medium { margin: var(--spacing-medium); }
+.spacing-large { margin: var(--spacing-large); }
+.spacing-extra-large { margin: var(--spacing-extra-large); }
+
+.spacing-small-top { margin-top: var(--spacing-small); }
+.spacing-medium-top { margin-top: var(--spacing-medium); }
+.spacing-large-top { margin-top: var(--spacing-large); }
+.spacing-extra-large-top { margin-top: var(--spacing-extra-large); }
+
+.spacing-small-bottom { margin-bottom: var(--spacing-small); }
+.spacing-medium-bottom { margin-bottom: var(--spacing-medium); }
+.spacing-large-bottom { margin-bottom: var(--spacing-large); }
+.spacing-extra-large-bottom { margin-bottom: var(--spacing-extra-large); }
+
+.padding-small { padding: var(--spacing-small); }
+.padding-medium { padding: var(--spacing-medium); }
+.padding-large { padding: var(--spacing-large); }
+.padding-extra-large { padding: var(--spacing-extra-large); }
+
+/* Responsive Spacing */
+@media (max-width: 768px) {
+  :root {
+    --spacing-small: calc(var(--spacing-base) * var(--spacing-multiplier-mobile));
+    --spacing-medium: calc(var(--spacing-base) * 2 * var(--spacing-multiplier-mobile));
+    --spacing-large: calc(var(--spacing-base) * 3 * var(--spacing-multiplier-mobile));
+    --spacing-extra-large: calc(var(--spacing-base) * 4 * var(--spacing-multiplier-mobile));
+  }
+}
+
+@media (min-width: 1200px) {
+  :root {
+    --spacing-small: calc(var(--spacing-base) * var(--spacing-multiplier-desktop));
+    --spacing-medium: calc(var(--spacing-base) * 2 * var(--spacing-multiplier-desktop));
+    --spacing-large: calc(var(--spacing-base) * 3 * var(--spacing-multiplier-desktop));
+    --spacing-extra-large: calc(var(--spacing-base) * 4 * var(--spacing-multiplier-desktop));
+  }
+}
+
+/* Accessibility Enhancements */
+
+/* High contrast mode support */
+@media (prefers-contrast: high) {
+  :root {
+    --typography-primary-headline-color: #000000;
+    --typography-secondary-headline-color: #000000;
+    --typography-body-color: #000000;
+    --typography-cta-color: #000000;
+    --typography-supporting-color: #333333;
+    
+    --color-treasure-gold: #000000;
+    --color-adventure-orange: #000000;
+    --color-deep-ocean-blue: #000000;
+    --color-weathered-bronze: #333333;
+    --color-parchment-cream: #FFFFFF;
+    --color-emerald-green: #000000;
+    --color-rich-mahogany: #000000;
+  }
+}
+
+/* Reduced motion support */
+@media (prefers-reduced-motion: reduce) {
+  * {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+  }
+}
+
+/* Focus indicators for accessibility */
+.typography-primary-headline:focus-visible,
+.typography-secondary-headline:focus-visible,
+.typography-body:focus-visible,
+.typography-cta:focus-visible,
+.typography-supporting:focus-visible {
+  outline: 3px solid var(--color-emerald-green);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+/* Print styles */
+@media print {
+  .typography-primary-headline,
+  .typography-secondary-headline,
+  .typography-body,
+  .typography-cta,
+  .typography-supporting {
+    color: #000000 !important;
+    background: transparent !important;
+  }
+}
+/* Enhanced
+ Button System Styles */
+
+.enhanced-button {
+  position: relative;
+  overflow: hidden;
+}
+
+.enhanced-button:hover:not(:disabled) {
+  transform: translateY(-2px) scale(1.02);
+  box-shadow: var(--elevation-3) !important;
+}
+
+.enhanced-button:active:not(:disabled) {
+  transform: translateY(-1px) scale(0.98);
+  box-shadow: var(--elevation-1) !important;
+  transition: all var(--transition-short);
+}
+
+.enhanced-button:focus-visible {
+  outline: 3px solid var(--color-emerald-green);
+  outline-offset: 2px;
+  box-shadow: var(--elevation-2), 0 0 0 1px var(--color-parchment-cream), 0 0 12px rgba(var(--color-emerald-green-rgb), 0.5);
+}
+
+/* Primary button hover effects */
+.enhanced-button--primary:hover:not(:disabled) {
+  background: linear-gradient(135deg, #FFE55C 0%, var(--color-treasure-gold) 100%) !important;
+  box-shadow: var(--elevation-3), 0 0 20px rgba(var(--color-treasure-gold-rgb), 0.4) !important;
+}
+
+.enhanced-button--primary:hover:not(:disabled) .button-shimmer {
+  left: 100%;
+}
+
+/* Secondary button hover effects */
+.enhanced-button--secondary:hover:not(:disabled) {
+  background: linear-gradient(135deg, #FF8C42 0%, var(--color-adventure-orange) 100%) !important;
+  border-color: var(--color-weathered-bronze) !important;
+  box-shadow: var(--elevation-2), 0 0 15px rgba(var(--color-adventure-orange-rgb), 0.3) !important;
+}
+
+.enhanced-button--secondary:hover:not(:disabled) .button-shimmer {
+  left: 100%;
+}
+
+/* Tertiary button hover effects */
+.enhanced-button--tertiary:hover:not(:disabled) {
+  background-color: rgba(var(--color-deep-ocean-blue-rgb), 0.08) !important;
+  box-shadow: none !important;
+  transform: none;
+}
+
+/* Success button hover effects */
+.enhanced-button--success:hover:not(:disabled) {
+  background-color: color-mix(in srgb, var(--color-emerald-green) 90%, black) !important;
+}
+
+/* Outline button hover effects */
+.enhanced-button--outline:hover:not(:disabled) {
+  background-color: rgba(var(--color-deep-ocean-blue-rgb), 0.05) !important;
+  border-color: var(--color-treasure-gold) !important;
+  color: var(--color-treasure-gold) !important;
+}
+
+/* Button size variations */
+.enhanced-button--small {
+  min-height: 36px;
+  padding: var(--spacing-small) var(--spacing-medium);
+  font-size: calc(var(--typography-cta-size) * 0.875);
+}
+
+.enhanced-button--large {
+  min-height: 52px;
+  padding: var(--spacing-medium) var(--spacing-extra-large);
+  font-size: calc(var(--typography-cta-size) * 1.125);
+}
+
+/* Mobile optimizations */
+@media (max-width: 768px) {
+  .enhanced-button {
+    min-height: 44px; /* Better touch targets on mobile */
+    font-size: 16px; /* Prevent zoom on iOS */
+  }
+  
+  .enhanced-button--small {
+    min-height: 40px;
+  }
+  
+  .enhanced-button--large {
+    min-height: 48px;
+  }
+}
+
+/* Reduced motion support */
+@media (prefers-reduced-motion: reduce) {
+  .enhanced-button {
+    transition: none !important;
+  }
+  
+  .enhanced-button:hover:not(:disabled) {
+    transform: none !important;
+  }
+  
+  .button-shimmer {
+    display: none !important;
+  }
+}
+
+/* Loading spinner animation */
+@keyframes spin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+/* Touch feedback animations */
+@keyframes buttonPress {
+  0% { transform: scale(1); }
+  50% { transform: scale(0.95); }
+  100% { transform: scale(1); }
+}
+
+/* Treasure glow animation for buttons */
+@keyframes treasureGlow {
+  0% { box-shadow: var(--elevation-2), 0 0 15px rgba(var(--color-treasure-gold-rgb), 0.3); }
+  50% { box-shadow: var(--elevation-3), 0 0 25px rgba(var(--color-treasure-gold-rgb), 0.5); }
+  100% { box-shadow: var(--elevation-2), 0 0 15px rgba(var(--color-treasure-gold-rgb), 0.3); }
+}
+
+/* Enhanced button loading state */
+.enhanced-button--loading {
+  pointer-events: none;
+  opacity: 0.8;
+}
+
+.enhanced-button--loading .button-shimmer {
+  display: none;
+}
+
+/* Touch-friendly enhancements */
+.enhanced-button {
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+  user-select: none;
+}
+
+/* Focus ring for keyboard navigation */
+.enhanced-button:focus-visible {
+  outline: 3px solid var(--color-emerald-green);
+  outline-offset: 2px;
+}
+
+/* Adventure Card Styles */
+.adventure-card {
+  position: relative;
+  overflow: hidden;
+}
+
+.adventure-card--hoverable {
+  cursor: pointer;
+}
+
+.adventure-card--hoverable:hover {
+  transform: translateY(-4px) scale(1.02);
+}
+
+.adventure-card--hoverable:hover .adventure-card__shimmer {
+  left: 100%;
+}
+
+/* Adventure card variants */
+.adventure-card--treasure {
+  border-width: 3px;
+  animation: treasureGlow 3s ease-in-out infinite alternate;
+}
+
+.adventure-card--quest {
+  border-style: dashed;
+}
+
+.adventure-card--achievement {
+  animation: achievementPulse 2s ease-in-out infinite alternate;
+}
+
+/* Adventure card animations */
+@keyframes achievementPulse {
+  0% { 
+    box-shadow: 0 4px 8px rgba(var(--color-weathered-bronze-rgb), 0.15), 0 0 15px rgba(var(--color-emerald-green-rgb), 0.2);
+  }
+  100% { 
+    box-shadow: 0 8px 16px rgba(var(--color-weathered-bronze-rgb), 0.2), 0 0 25px rgba(var(--color-emerald-green-rgb), 0.4);
+  }
+}
+
+/* Adventure card icon styles */
+.adventure-card__icon {
+  transition: all var(--transition-treasure);
+}
+
+.adventure-card--hoverable:hover .adventure-card__icon {
+  transform: scale(1.1) rotate(5deg);
+  background-color: rgba(var(--color-treasure-gold-rgb), 0.2);
+}
+
+/* Adventure card responsive design */
+@media (max-width: 768px) {
+  .adventure-card {
+    margin: var(--spacing-small);
+  }
+  
+  .adventure-card--hoverable:hover {
+    transform: translateY(-2px) scale(1.01);
+  }
+}
+
+/* Adventure card accessibility */
+.adventure-card:focus-visible {
+  outline: 3px solid var(--color-emerald-green);
+  outline-offset: 2px;
+}
+
+/* Adventure card reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  .adventure-card,
+  .adventure-card__icon,
+  .adventure-card__shimmer {
+    transition: none !important;
+    animation: none !important;
+  }
+  
+  .adventure-card--hoverable:hover {
+    transform: none !important;
+  }
+}
+
+/* Adventure Progress Animations */
+@keyframes treasureComplete {
+  0% { 
+    transform: scale(0.5) rotate(-180deg);
+    opacity: 0;
+  }
+  50% { 
+    transform: scale(1.3) rotate(0deg);
+    opacity: 1;
+  }
+  100% { 
+    transform: scale(1) rotate(0deg);
+    opacity: 1;
+  }
+}
+
+@keyframes progressShimmer {
+  0% { transform: translateX(-100%); }
+  100% { transform: translateX(100%); }
+}
+
+/* Achievement Animations */
+@keyframes achievementShimmer {
+  0% { left: -100%; }
+  50% { left: 100%; }
+  100% { left: 100%; }
+}
+
+/* Celebration particle animations */
+@keyframes celebrationParticle0 {
+  0% { transform: translate(-50%, -50%) scale(0); opacity: 1; }
+  100% { transform: translate(-50%, -150%) scale(1); opacity: 0; }
+}
+
+@keyframes celebrationParticle1 {
+  0% { transform: translate(-50%, -50%) scale(0); opacity: 1; }
+  100% { transform: translate(50%, -100%) scale(1); opacity: 0; }
+}
+
+@keyframes celebrationParticle2 {
+  0% { transform: translate(-50%, -50%) scale(0); opacity: 1; }
+  100% { transform: translate(100%, -50%) scale(1); opacity: 0; }
+}
+
+@keyframes celebrationParticle3 {
+  0% { transform: translate(-50%, -50%) scale(0); opacity: 1; }
+  100% { transform: translate(50%, 50%) scale(1); opacity: 0; }
+}
+
+@keyframes celebrationParticle4 {
+  0% { transform: translate(-50%, -50%) scale(0); opacity: 1; }
+  100% { transform: translate(-50%, 100%) scale(1); opacity: 0; }
+}
+
+@keyframes celebrationParticle5 {
+  0% { transform: translate(-50%, -50%) scale(0); opacity: 1; }
+  100% { transform: translate(-150%, 50%) scale(1); opacity: 0; }
+}
+
+@keyframes celebrationParticle6 {
+  0% { transform: translate(-50%, -50%) scale(0); opacity: 1; }
+  100% { transform: translate(-100%, -50%) scale(1); opacity: 0; }
+}
+
+@keyframes celebrationParticle7 {
+  0% { transform: translate(-50%, -50%) scale(0); opacity: 1; }
+  100% { transform: translate(-150%, -100%) scale(1); opacity: 0; }
+}
+
+/* Achievement badge styles */
+.achievement-badge {
+  position: relative;
+  overflow: hidden;
+}
+
+.achievement-badge.unlocked {
+  animation: treasureGlow 3s ease-in-out infinite alternate;
+}
+
+.achievement-badge--legendary.unlocked {
+  animation: treasureGlow 2s ease-in-out infinite alternate, 
+             achievementPulse 4s ease-in-out infinite alternate;
+}
+
+/* Progress indicator styles */
+.adventure-progress-indicator.completed {
+  animation: treasureComplete 0.6s ease-out;
+}
+
+.adventure-progress-indicator.current {
+  animation: treasureGlow 2s ease-in-out infinite alternate;
+}
+
+/* Responsive achievement grid */
+@media (max-width: 768px) {
+  .achievement-collection__grid {
+    grid-template-columns: repeat(2, 1fr) !important;
+  }
+}
+
+@media (max-width: 480px) {
+  .achievement-collection__grid {
+    grid-template-columns: 1fr !important;
+  }
+}
+
+/* Achievement reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  .achievement-badge,
+  .adventure-progress-indicator,
+  .animated-counter {
+    animation: none !important;
+    transition: none !important;
+  }
+  
+  .achievement-badge:hover {
+    transform: none !important;
+  }
+}
+
+/* High contrast mode support */
+@media (prefers-contrast: high) {
+  .enhanced-button--primary {
+    background: #000000 !important;
+    color: #FFFFFF !important;
+    border: 2px solid #000000 !important;
+  }
+  
+  .enhanced-button--secondary {
+    background: #FFFFFF !important;
+    color: #000000 !important;
+    border: 3px solid #000000 !important;
+  }
+  
+  .enhanced-button--tertiary {
+    color: #000000 !important;
+    border: 2px solid #000000 !important;
+  }
+  
+  .enhanced-button--outline {
+    border-color: #000000 !important;
+    color: #000000 !important;
+  }
+}

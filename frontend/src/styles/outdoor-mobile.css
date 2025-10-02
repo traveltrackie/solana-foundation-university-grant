@@ -1,0 +1,430 @@
+/* Outdoor Mobile Usage Optimizations */
+
+:root {
+  /* Outdoor visibility enhancements */
+  --outdoor-contrast-multiplier: 1.5;
+  --outdoor-shadow-intensity: 0.8;
+  --outdoor-text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.8);
+  --outdoor-border-width: 3px;
+  --outdoor-font-size-multiplier: 1.2;
+  
+  /* Battery optimization variables */
+  --battery-low-opacity: 0.9;
+  --battery-critical-opacity: 0.8;
+  --battery-animation-duration: 0.1s;
+  
+  /* Network optimization variables */
+  --slow-network-image-quality: 0.7;
+  --data-saver-padding: 0.5rem;
+}
+
+/* High Contrast Mode for Outdoor Visibility */
+.outdoor-high-contrast {
+  /* Enhanced contrast ratios */
+  --color-text-primary: #000000;
+  --color-text-secondary: #1a1a1a;
+  --color-background-primary: #ffffff;
+  --color-background-secondary: #f8f8f8;
+  
+  /* Adventure theme colors with higher contrast */
+  --color-treasure-gold: #b8860b; /* Darker gold for better contrast */
+  --color-adventure-orange: #cc5500; /* Darker orange */
+  --color-deep-ocean-blue: #000080; /* Darker blue */
+  --color-weathered-bronze: #8b4513; /* Darker bronze */
+  --color-parchment-cream: #ffffff; /* Pure white */
+  --color-emerald-green: #006400; /* Darker green */
+  --color-rich-mahogany: #000000; /* Pure black */
+}
+
+.outdoor-high-contrast * {
+  /* Force high contrast on all elements */
+  text-shadow: var(--outdoor-text-shadow) !important;
+  border-width: var(--outdoor-border-width) !important;
+}
+
+.outdoor-high-contrast .enhanced-button,
+.outdoor-high-contrast .touch-keypad-button,
+.outdoor-high-contrast .enhanced-touch-button {
+  border: var(--outdoor-border-width) solid #000000 !important;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.5) !important;
+}
+
+.outdoor-high-contrast .enhanced-button--primary {
+  background: #ffffff !important;
+  color: #000000 !important;
+  border-color: #000000 !important;
+}
+
+.outdoor-high-contrast .enhanced-button--secondary {
+  background: #000000 !important;
+  color: #ffffff !important;
+  border-color: #000000 !important;
+}
+
+.outdoor-high-contrast .adventure-card,
+.outdoor-high-contrast .touch-card {
+  background: #ffffff !important;
+  border: var(--outdoor-border-width) solid #000000 !important;
+  box-shadow: 0 6px 12px rgba(0, 0, 0, 0.6) !important;
+}
+
+/* Large Text for Outdoor Readability */
+.outdoor-large-text {
+  font-size: calc(1rem * var(--outdoor-font-size-multiplier));
+}
+
+.outdoor-large-text .typography-primary-headline {
+  font-size: calc(var(--typography-primary-headline-size) * var(--outdoor-font-size-multiplier));
+}
+
+.outdoor-large-text .typography-secondary-headline {
+  font-size: calc(var(--typography-secondary-headline-size) * var(--outdoor-font-size-multiplier));
+}
+
+.outdoor-large-text .typography-body {
+  font-size: calc(var(--typography-body-size) * var(--outdoor-font-size-multiplier));
+}
+
+.outdoor-large-text .typography-cta {
+  font-size: calc(var(--typography-cta-size) * var(--outdoor-font-size-multiplier));
+}
+
+.outdoor-large-text .typography-supporting {
+  font-size: calc(var(--typography-supporting-size) * var(--outdoor-font-size-multiplier));
+}
+
+.outdoor-large-text .enhanced-button,
+.outdoor-large-text .touch-keypad-button {
+  font-size: calc(1rem * var(--outdoor-font-size-multiplier));
+  min-height: calc(var(--touch-target-comfortable) * var(--outdoor-font-size-multiplier));
+  padding: calc(var(--spacing-medium) * var(--outdoor-font-size-multiplier)) calc(var(--spacing-large) * var(--outdoor-font-size-multiplier));
+}
+
+/* Enhanced Shadows for Outdoor Visibility */
+.outdoor-enhanced-shadows * {
+  text-shadow: var(--outdoor-text-shadow);
+}
+
+.outdoor-enhanced-shadows .enhanced-button,
+.outdoor-enhanced-shadows .touch-keypad-button,
+.outdoor-enhanced-shadows .adventure-card,
+.outdoor-enhanced-shadows .touch-card {
+  box-shadow: 0 8px 16px rgba(0, 0, 0, var(--outdoor-shadow-intensity)),
+              0 4px 8px rgba(0, 0, 0, 0.4) !important;
+}
+
+.outdoor-enhanced-shadows .enhanced-button:hover,
+.outdoor-enhanced-shadows .touch-keypad-button:hover {
+  box-shadow: 0 12px 24px rgba(0, 0, 0, var(--outdoor-shadow-intensity)),
+              0 6px 12px rgba(0, 0, 0, 0.5) !important;
+}
+
+/* Reduced Transparency for Better Visibility */
+.outdoor-reduced-transparency {
+  /* Remove transparency effects that reduce visibility */
+}
+
+.outdoor-reduced-transparency .glass-card,
+.outdoor-reduced-transparency [style*="opacity"],
+.outdoor-reduced-transparency [style*="rgba"] {
+  opacity: 1 !important;
+  background: var(--color-parchment-cream) !important;
+}
+
+.outdoor-reduced-transparency .adventure-card::before,
+.outdoor-reduced-transparency .parchment-card::before {
+  display: none !important;
+}
+
+/* Battery-Aware Optimizations */
+.battery-low {
+  /* Reduce visual effects to save battery */
+  --transition-duration: var(--battery-animation-duration);
+  --animation-duration: var(--battery-animation-duration);
+}
+
+.battery-low * {
+  transition-duration: var(--battery-animation-duration) !important;
+  animation-duration: var(--battery-animation-duration) !important;
+  opacity: var(--battery-low-opacity);
+}
+
+.battery-low .enhanced-button:hover,
+.battery-low .touch-keypad-button:hover,
+.battery-low .adventure-card:hover {
+  transform: none !important;
+  box-shadow: var(--elevation-1) !important;
+}
+
+.battery-critical {
+  /* Minimal visual effects for critical battery */
+  --transition-duration: 0s;
+  --animation-duration: 0s;
+}
+
+.battery-critical * {
+  transition: none !important;
+  animation: none !important;
+  opacity: var(--battery-critical-opacity);
+  transform: none !important;
+}
+
+.battery-critical .button-shimmer,
+.battery-critical .adventure-card__shimmer,
+.battery-critical .treasure-sparkle::before,
+.battery-critical .celebration-particle {
+  display: none !important;
+}
+
+/* Network-Aware Optimizations */
+.slow-network {
+  /* Optimize for slow connections */
+}
+
+.slow-network img,
+.slow-network video {
+  image-rendering: optimizeSpeed;
+  filter: contrast(1.1) brightness(1.1);
+}
+
+.slow-network .adventure-card__shimmer,
+.slow-network .button-shimmer {
+  display: none;
+}
+
+.data-saver-mode {
+  /* Reduce data usage */
+  padding: var(--data-saver-padding);
+}
+
+.data-saver-mode img {
+  max-width: 50%;
+  height: auto;
+}
+
+.data-saver-mode .adventure-card {
+  padding: var(--data-saver-padding);
+  margin: calc(var(--data-saver-padding) / 2);
+}
+
+.data-saver-mode .enhanced-button {
+  padding: var(--data-saver-padding) calc(var(--data-saver-padding) * 2);
+}
+
+/* Brightness Adjustments */
+.outdoor-bright-mode {
+  /* Increase brightness for outdoor visibility */
+  filter: brightness(1.2) contrast(1.3);
+}
+
+.outdoor-bright-mode .enhanced-button--primary {
+  background: linear-gradient(135deg, #ffed4e 0%, #ffd700 100%);
+}
+
+.outdoor-bright-mode .enhanced-button--secondary {
+  background: linear-gradient(135deg, #ff7f50 0%, #ff6347 100%);
+}
+
+.outdoor-dim-mode {
+  /* Reduce brightness for battery saving */
+  filter: brightness(0.8) contrast(0.9);
+}
+
+/* Touch Target Enhancements for Outdoor Use */
+.outdoor-enhanced-touch .enhanced-button,
+.outdoor-enhanced-touch .touch-keypad-button,
+.outdoor-enhanced-touch .enhanced-touch-button {
+  min-height: calc(var(--touch-target-large) + 8px);
+  min-width: calc(var(--touch-target-large) + 8px);
+  margin: calc(var(--touch-spacing-minimum) * 2);
+}
+
+.outdoor-enhanced-touch .touch-keypad {
+  gap: calc(var(--spacing-medium) * 1.5);
+}
+
+/* Landscape Mobile Outdoor Optimizations */
+@media (max-width: 768px) and (orientation: landscape) {
+  .outdoor-landscape-optimized {
+    /* Optimize for landscape outdoor use */
+  }
+  
+  .outdoor-landscape-optimized .container {
+    padding: var(--spacing-small);
+  }
+  
+  .outdoor-landscape-optimized .enhanced-button {
+    min-height: var(--touch-target-minimum);
+    font-size: 0.9rem;
+  }
+  
+  .outdoor-landscape-optimized .touch-keypad {
+    gap: var(--spacing-small);
+    padding: var(--spacing-medium);
+  }
+  
+  .outdoor-landscape-optimized .touch-keypad-button {
+    min-height: var(--touch-target-minimum);
+    font-size: 1rem;
+  }
+}
+
+/* Sunlight Readability Enhancements */
+.sunlight-mode {
+  /* Maximum contrast and visibility for direct sunlight */
+  --color-treasure-gold: #000000;
+  --color-adventure-orange: #000000;
+  --color-deep-ocean-blue: #000000;
+  --color-parchment-cream: #ffffff;
+  --color-rich-mahogany: #000000;
+}
+
+.sunlight-mode * {
+  text-shadow: 3px 3px 6px rgba(255, 255, 255, 0.8),
+               -1px -1px 2px rgba(0, 0, 0, 1) !important;
+  font-weight: 700 !important;
+}
+
+.sunlight-mode .enhanced-button,
+.sunlight-mode .touch-keypad-button {
+  background: #ffffff !important;
+  color: #000000 !important;
+  border: 4px solid #000000 !important;
+  box-shadow: 0 0 0 2px #ffffff,
+              0 0 0 6px #000000,
+              0 8px 16px rgba(0, 0, 0, 0.8) !important;
+}
+
+.sunlight-mode .adventure-card,
+.sunlight-mode .touch-card {
+  background: #ffffff !important;
+  border: 4px solid #000000 !important;
+  box-shadow: 0 0 0 2px #ffffff,
+              0 0 0 6px #000000,
+              0 12px 24px rgba(0, 0, 0, 0.8) !important;
+}
+
+/* Motion Reduction for Battery Saving */
+.reduce-motion-battery * {
+  transition-duration: 0.1s !important;
+  animation-duration: 0.1s !important;
+}
+
+.disable-motion-battery * {
+  transition: none !important;
+  animation: none !important;
+  transform: none !important;
+}
+
+/* Accessibility Enhancements for Outdoor Use */
+.outdoor-accessibility {
+  /* Enhanced accessibility for outdoor conditions */
+}
+
+.outdoor-accessibility :focus-visible {
+  outline: 4px solid #000000 !important;
+  outline-offset: 4px !important;
+  box-shadow: 0 0 0 2px #ffffff,
+              0 0 0 8px #000000 !important;
+}
+
+.outdoor-accessibility .enhanced-button:focus-visible,
+.outdoor-accessibility .touch-keypad-button:focus-visible {
+  outline: 4px solid #ff0000 !important;
+  outline-offset: 4px !important;
+}
+
+/* Print Styles for Outdoor Documentation */
+@media print {
+  .outdoor-high-contrast,
+  .outdoor-large-text,
+  .outdoor-enhanced-shadows,
+  .outdoor-reduced-transparency {
+    filter: none !important;
+    background: white !important;
+    color: black !important;
+  }
+  
+  .outdoor-high-contrast *,
+  .outdoor-enhanced-shadows * {
+    text-shadow: none !important;
+    box-shadow: none !important;
+  }
+}
+
+/* Reduced Motion Preferences */
+@media (prefers-reduced-motion: reduce) {
+  .battery-low,
+  .battery-critical,
+  .reduce-motion-battery,
+  .disable-motion-battery {
+    /* Respect user's motion preferences */
+  }
+  
+  .battery-low *,
+  .battery-critical *,
+  .reduce-motion-battery *,
+  .disable-motion-battery * {
+    transition: none !important;
+    animation: none !important;
+    transform: none !important;
+  }
+}
+
+/* High Contrast Preferences */
+@media (prefers-contrast: high) {
+  .outdoor-high-contrast,
+  .sunlight-mode {
+    /* Enhanced contrast for users who prefer it */
+  }
+  
+  .outdoor-high-contrast *,
+  .sunlight-mode * {
+    border-width: 3px !important;
+    border-color: #000000 !important;
+  }
+}
+
+/* Color Scheme Preferences */
+@media (prefers-color-scheme: dark) {
+  .outdoor-dim-mode {
+    /* Dark mode optimizations for outdoor use */
+    --color-parchment-cream: #1a1a1a;
+    --color-rich-mahogany: #ffffff;
+    --color-treasure-gold: #ffd700;
+    --color-adventure-orange: #ff8c42;
+  }
+}
+
+/* Device-Specific Optimizations */
+@supports (-webkit-touch-callout: none) {
+  /* iOS-specific optimizations */
+  .outdoor-enhanced-touch .enhanced-button,
+  .outdoor-enhanced-touch .touch-keypad-button {
+    -webkit-tap-highlight-color: rgba(0, 0, 0, 0.3);
+  }
+}
+
+@supports (backdrop-filter: blur(10px)) {
+  /* Modern browser optimizations */
+  .outdoor-reduced-transparency .glass-card {
+    backdrop-filter: none !important;
+    background: var(--color-parchment-cream) !important;
+  }
+}
+
+/* Container Queries for Outdoor Optimization */
+@supports (container-type: inline-size) {
+  @container (max-width: 400px) {
+    .outdoor-enhanced-touch .enhanced-button {
+      min-height: calc(var(--touch-target-large) + 4px);
+      font-size: 0.9rem;
+    }
+  }
+  
+  @container (min-width: 600px) {
+    .outdoor-large-text {
+      font-size: calc(1rem * var(--outdoor-font-size-multiplier) * 1.1);
+    }
+  }
+}

@@ -1,0 +1,161 @@
+# Frontend Deployment for Campus Treasure Hunt
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: frontend-deployment
+  namespace: campus-treasure-hunt
+  labels:
+    app: campus-treasure-hunt
+    component: frontend
+spec:
+  replicas: 2
+  strategy:
+    type: RollingUpdate
+    rollingUpdate:
+      maxSurge: 1
+      maxUnavailable: 0
+  selector:
+    matchLabels:
+      app: campus-treasure-hunt
+      component: frontend
+  template:
+    metadata:
+      labels:
+        app: campus-treasure-hunt
+        component: frontend
+    spec:
+      containers:
+      - name: frontend
+        image: ${FRONTEND_IMAGE}:${IMAGE_TAG}
+        ports:
+        - containerPort: 80
+          name: http
+        env:
+        - name: NODE_ENV
+          valueFrom:
+            configMapKeyRef:
+              name: campus-treasure-hunt-config
+              key: NODE_ENV
+        - name: REACT_APP_API_URL
+          valueFrom:
+            configMapKeyRef:
+              name: campus-treasure-hunt-config
+              key: API_URL
+        - name: REACT_APP_UNIVERSITY_NAME
+          valueFrom:
+            configMapKeyRef:
+              name: campus-treasure-hunt-config
+              key: UNIVERSITY_NAME
+        - name: REACT_APP_GAME_TITLE
+          valueFrom:
+            configMapKeyRef:
+              name: campus-treasure-hunt-config
+              key: GAME_TITLE
+        - name: REACT_APP_PRIMARY_COLOR
+          valueFrom:
+            configMapKeyRef:
+              name: campus-treasure-hunt-config
+              key: UNIVERSITY_PRIMARY_COLOR
+        - name: REACT_APP_SECONDARY_COLOR
+          valueFrom:
+            configMapKeyRef:
+              name: campus-treasure-hunt-config
+              key: UNIVERSITY_SECONDARY_COLOR
+        - name: REACT_APP_CDN_BASE_URL
+          value: "https://${CLOUDFRONT_DOMAIN}"
+        resources:
+          requests:
+            cpu: 250m
+            memory: 256Mi
+          limits:
+            cpu: 500m
+            memory: 512Mi
+        livenessProbe:
+          httpGet:
+            path: /
+            port: 80
+          initialDelaySeconds: 30
+          periodSeconds: 30
+          timeoutSeconds: 5
+          failureThreshold: 3
+        readinessProbe:
+          httpGet:
+            path: /
+            port: 80
+          initialDelaySeconds: 10
+          periodSeconds: 10
+          timeoutSeconds: 5
+          failureThreshold: 3
+        volumeMounts:
+        - name: nginx-config
+          mountPath: /etc/nginx/conf.d
+          readOnly: true
+      volumes:
+      - name: nginx-config
+        configMap:
+          name: nginx-config
+---
+# Frontend Service
+apiVersion: v1
+kind: Service
+metadata:
+  name: frontend-service
+  namespace: campus-treasure-hunt
+  labels:
+    app: campus-treasure-hunt
+    component: frontend
+spec:
+  selector:
+    app: campus-treasure-hunt
+    component: frontend
+  ports:
+  - name: http
+    port: 80
+    targetPort: 80
+    protocol: TCP
+  type: ClusterIP
+---
+# Nginx ConfigMap for Frontend
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: nginx-config
+  namespace: campus-treasure-hunt
+data:
+  default.conf: |
+    server {
+        listen 80;
+        server_name _;
+        root /usr/share/nginx/html;
+        index index.html;
+        
+        # Security headers
+        add_header X-Frame-Options "SAMEORIGIN" always;
+        add_header X-Content-Type-Options "nosniff" always;
+        add_header X-XSS-Protection "1; mode=block" always;
+        add_header Referrer-Policy "strict-origin-when-cross-origin" always;
+        
+        # Gzip compression
+        gzip on;
+        gzip_vary on;
+        gzip_min_length 1024;
+        gzip_types text/plain text/css text/xml text/javascript application/javascript application/xml+rss application/json;
+        
+        # Cache static assets
+        location ~* \.(js|css|png|jpg|jpeg|gif|ico|svg|woff|woff2|ttf|eot)$ {
+            expires 1y;
+            add_header Cache-Control "public, immutable";
+        }
+        
+        # Handle React Router
+        location / {
+            try_files $uri $uri/ /index.html;
+        }
+        
+        # Health check endpoint
+        location /health {
+            access_log off;
+            return 200 "healthy\n";
+            add_header Content-Type text/plain;
+        }
+    }

@@ -1,0 +1,48 @@
+# Kubernetes Namespace for Campus Treasure Hunt
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: campus-treasure-hunt
+  labels:
+    app: campus-treasure-hunt
+    environment: ${ENVIRONMENT}
+    university: ${UNIVERSITY_SHORT_NAME}
+---
+# Resource Quota for the namespace
+apiVersion: v1
+kind: ResourceQuota
+metadata:
+  name: campus-treasure-hunt-quota
+  namespace: campus-treasure-hunt
+spec:
+  hard:
+    requests.cpu: "4"
+    requests.memory: 8Gi
+    limits.cpu: "8"
+    limits.memory: 16Gi
+    persistentvolumeclaims: "10"
+    services: "10"
+    secrets: "20"
+    configmaps: "20"
+---
+# Network Policy for security
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: campus-treasure-hunt-network-policy
+  namespace: campus-treasure-hunt
+spec:
+  podSelector: {}
+  policyTypes:
+  - Ingress
+  - Egress
+  ingress:
+  - from:
+    - namespaceSelector:
+        matchLabels:
+          name: ingress-nginx
+    - namespaceSelector:
+        matchLabels:
+          name: monitoring
+  egress:
+  - {} # Allow all egress traffic
